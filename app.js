@@ -518,11 +518,11 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
       if (IS_SENDER) {
         visualEl.innerHTML = `<img src="image/three_in_one.jpg" alt="經典隨心禮（三選一）" class="cake-modal-thumb combo" />`;
         tagEl.textContent = ROLE_CONFIG.modalTag;
-        titleEl.textContent = ROLE_CONFIG.modalTitle;
+        titleEl.textContent = "舊振南經典隨心禮（三選一）";
       } else {
         visualEl.innerHTML = `<img src="${cake.img}" alt="${cake.name}" class="cake-modal-thumb" />`;
         tagEl.textContent = ROLE_CONFIG.modalTag;
-        titleEl.textContent = `${ROLE_CONFIG.modalTag} 舊振南招牌${cake.name}`;
+        titleEl.textContent = `舊振南招牌${cake.name}`;
       }
 
       // 無框純黑字說明清單（非按鈕，避免使用者誤以為可點擊）

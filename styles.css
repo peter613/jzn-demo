@@ -41,6 +41,7 @@ body {
 .app-shell {
   max-width: 414px;
   min-height: 100vh;
+  min-height: 100dvh;
   margin: 0 auto;
   background-color: var(--jzn-cream);
   position: relative;
@@ -183,11 +184,12 @@ body {
   position: relative;
   flex: 1;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 28px 22px;
+  padding: 24px 20px;
   background:
     radial-gradient(circle at 50% 18%, rgba(200, 155, 60, 0.14), transparent 55%),
     linear-gradient(180deg, #FDFBF7 0%, #FAF6F0 65%, #F3EAD9 100%);
@@ -220,9 +222,9 @@ body {
 
 .act-welcome {
   cursor: pointer;
-  min-height: 82vh;
+  min-height: calc(100dvh - 56px);
   justify-content: space-between;
-  padding: 36px 8px 28px;
+  padding: 28px 8px 20px;
   user-select: none;
 }
 
@@ -506,12 +508,16 @@ body {
 .line-screen-wrap {
   position: relative;
   width: 100%;
+  max-height: calc(100dvh - 84px);
+  aspect-ratio: 863 / 1536;
+  margin: 0 auto;
   background: #fff;
 }
 
 .line-bg-img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: contain;
   display: block;
 }
 
@@ -671,13 +677,13 @@ body {
 
 /* 收禮者專屬：24小時限時贈送卡開場 */
 .gift-card-stage {
-  padding: 22px 18px;
+  padding: 16px 16px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 78vh;
-  gap: 18px;
+  min-height: calc(100dvh - 90px);
+  gap: 14px;
 }
 
 .gift-card-box {
@@ -766,9 +772,9 @@ body {
   background: #FFFDF9;
   border: 1px solid var(--jzn-border);
   border-radius: 14px;
-  padding: 12px 14px;
+  padding: 9px 12px;
   text-align: center;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
   box-shadow: 0 4px 12px rgba(107, 66, 38, 0.06);
 }
 
@@ -816,7 +822,7 @@ body {
 .carousel-hint-row {
   display: flex;
   justify-content: center;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
 
 .carousel-shell {
@@ -824,7 +830,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 4px 0 12px;
+  margin: 2px 0 8px;
 }
 
 .carousel-viewport {
@@ -848,7 +854,7 @@ body {
   background: linear-gradient(180deg, #FFFFFF 0%, #FDF8EE 100%);
   border: 1.5px solid rgba(200, 155, 60, 0.45);
   border-radius: 20px;
-  padding: 18px 18px 20px;
+  padding: 12px 16px 14px;
   text-align: center;
   box-shadow: var(--shadow-card);
   position: relative;
@@ -877,9 +883,9 @@ body {
 }
 
 .cake-img-box {
-  width: 190px;
-  height: 190px;
-  margin: 4px auto 10px;
+  width: 148px;
+  height: 148px;
+  margin: 2px auto 8px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -888,8 +894,8 @@ body {
 }
 
 .cake-img {
-  width: 175px;
-  height: 175px;
+  width: 136px;
+  height: 136px;
   object-fit: contain;
   mix-blend-mode: multiply;
   transition: transform 0.3s ease;
@@ -949,7 +955,7 @@ body {
   display: flex;
   justify-content: center;
   gap: 8px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .carousel-dot {
@@ -1271,12 +1277,25 @@ body {
 }
 
 /* 櫥櫃完成後互動區 */
+/* 櫥櫃完成後提示改為無框純文字，避免與下方主按鈕混淆 */
+.cabinet-plain-hint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #111111;
+  text-align: center;
+  padding: 4px 6px;
+}
+
 .cabinet-complete-bar {
-  margin-top: 12px;
+  margin-top: 10px;
   display: none;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .cabinet-complete-bar.show {
