@@ -39,7 +39,7 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
       cabinetHint: "👆 點擊櫥櫃裡的經典隨心禮",
       modalTag: "【已選購・準備贈送】",
       modalTitle: "舊振南經典隨心禮（三選一）",
-      finishBtn: "前往評分 ✨",
+      finishBtn: "體驗結束，前往評分 ✨",
       actions: [
         "生成 24hr 贈送卡連結"
       ]
@@ -48,7 +48,7 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
       roleLabel: "收禮者",
       cabinetHint: "👆 點擊櫥櫃裡的糕餅",
       modalTag: "【好友贈送・已收到的心意】",
-      finishBtn: "前往評分 ✨",
+      finishBtn: "體驗結束，前往評分 ✨",
       actions: [
         "1. 自選門市兌換領取",
         "2. 預約宅配到府",
