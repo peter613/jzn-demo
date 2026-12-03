@@ -38,25 +38,84 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
   const ROLE_CONFIG = {
     sender: {
       roleLabel: "送禮者",
-      cabinetHint: "👆 點擊櫥櫃裡的經典隨心禮，查看送禮履約方式",
+      cabinetHint: "👆 點擊櫥櫃裡的經典隨心禮，選擇送禮履約方式",
       modalTag: "【已選購・準備贈送】",
-      modalTitle: "【已選購・準備贈送】舊振南經典隨心禮（三選一）",
+      modalTitle: "舊振南經典隨心禮（三選一）",
       finishBtn: "完成送禮體驗，前往評分 ✨",
       actions: [
-        { label: "自選門市取貨", sub: "最快 30 分鐘・跨店彈性取" },
-        { label: "低溫宅配到府", sub: "新鮮鎖鮮・直送親友府上" },
-        { label: "生成 24hr 贈送卡連結", sub: "LINE 一鍵傳情・好友自選口味" }
+        {
+          id: "store_pickup",
+          label: "自選門市取貨",
+          sub: "最快 30 分鐘・跨店彈性取",
+          toast: "已預約「自選門市取貨」！",
+          renderResult: () => `
+            <strong>✅ 門市取貨預約確認</strong><br/>
+            已為您保留「舊振南高雄中正旗艦店」的<b>經典隨心禮（三選一）</b>取貨名額！憑 LINE 會員條碼即可快速領取。
+          `
+        },
+        {
+          id: "cold_delivery",
+          label: "低溫宅配到府",
+          sub: "新鮮鎖鮮・直送親友府上",
+          toast: "已建立「低溫宅配到府」配送單！",
+          renderResult: () => `
+            <strong>🚚 低溫宅配填單確認</strong><br/>
+            已建立<b>經典隨心禮（三選一）</b>低溫保鮮配送單，將由黑貓低溫宅急便於 2 個工作天內送達指定地址。
+          `
+        },
+        {
+          id: "gift_card_link",
+          label: "生成 24hr 贈送卡連結",
+          sub: "LINE 一鍵傳情・好友自選口味",
+          toast: "已生成 24 小時限時贈送卡連結！",
+          renderResult: () => `
+            <strong>🎁 已生成 24 小時限時贈送卡連結！</strong><br/>
+            好友點擊即可從鳳梨酥、綠豆椪、太陽餅中自選喜愛口味入櫃，超過 24 小時未領取將自動退回您的帳戶。
+            <div class="copy-link-row">
+              <input class="fake-link-input" type="text" readonly value="https://jzn.gift/24h/X8K9-2026" />
+              <button type="button" class="copy-btn" data-copy-link="https://jzn.gift/24h/X8K9-2026">複製連結</button>
+            </div>
+          `
+        }
       ]
     },
     receiver: {
       roleLabel: "收禮者",
-      cabinetHint: "👆 點擊櫥櫃裡收到的糕餅，查看領取或分享方式",
+      cabinetHint: "👆 點擊櫥櫃裡收到的糕餅，選擇領取或分享",
       modalTag: "【好友贈送・已收到的心意】",
       finishBtn: "完成收禮體驗，前往評分 ✨",
       actions: [
-        { label: "自選門市兌換領取", sub: "全台百貨/旗艦店皆可核銷" },
-        { label: "預約宅配到府", sub: "好友已買單・免運直送到家" },
-        { label: "轉傳分享卡（彼此獲得優惠）", sub: "LINE 票券夾分享・雙向折價券" }
+        {
+          id: "store_redeem",
+          label: "自選門市兌換領取",
+          sub: "全台百貨/旗艦店皆可核銷",
+          toast: "已產生門市兌換電子條碼！",
+          renderResult: (cake) => `
+            <strong>🏪 門市兌換核銷條碼已產生</strong><br/>
+            請於任意舊振南門市出示下方條碼，即可免費兌換領取「舊振南招牌${cake.name}」！
+            <div class="barcode-sim">|||| || ||| |||| | JZN-8901-FREE</div>
+          `
+        },
+        {
+          id: "home_delivery",
+          label: "預約宅配到府",
+          sub: "好友已買單・免運直送到家",
+          toast: "已完成免運宅配預約！",
+          renderResult: (cake) => `
+            <strong>📦 免運宅配預約確認</strong><br/>
+            您的「舊振南招牌${cake.name}」已排入專車配送，預計 2～3 日內送達府上，完全免運費！
+          `
+        },
+        {
+          id: "share_card",
+          label: "轉傳分享卡（彼此獲得優惠）",
+          sub: "LINE 票券夾分享・雙向折價券",
+          toast: "✨ 已從 LINE 票券夾發送雙向分享卡，好友下單雙方同享優惠！",
+          renderResult: () => `
+            <strong>✨ 已從 LINE 票券夾發送雙向分享卡！</strong><br/>
+            好友下單雙方同享優惠，一人領餅、雙人共享舊振南百年好味道！
+          `
+        }
       ]
     }
   }[ROLE];
@@ -502,6 +561,7 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
     const tagEl = document.getElementById("cakeModalTag");
     const titleEl = document.getElementById("cakeModalTitle");
     const optionsEl = document.getElementById("cakeModalOptions");
+    const resultEl = document.getElementById("cakeOptionResult");
     const finishBtn = document.getElementById("finishExperienceBtn");
     const slotBtn = document.getElementById("cabinetSlot0");
 
@@ -518,33 +578,67 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
       if (IS_SENDER) {
         visualEl.innerHTML = `<img src="image/three_in_one.jpg" alt="經典隨心禮（三選一）" class="cake-modal-thumb combo" />`;
         tagEl.textContent = ROLE_CONFIG.modalTag;
-        titleEl.textContent = "舊振南經典隨心禮（三選一）";
+        titleEl.textContent = ROLE_CONFIG.modalTitle;
       } else {
         visualEl.innerHTML = `<img src="${cake.img}" alt="${cake.name}" class="cake-modal-thumb" />`;
         tagEl.textContent = ROLE_CONFIG.modalTag;
         titleEl.textContent = `舊振南招牌${cake.name}`;
       }
 
-      // 無框純黑字說明清單（非按鈕，避免使用者誤以為可點擊）
+      resultEl.classList.remove("show");
+      resultEl.innerHTML = "";
+
       optionsEl.innerHTML = ROLE_CONFIG.actions.map(
         (act) => `
-          <div class="modal-info-item">
-            <div>• ${act.label}</div>
-            <div class="modal-info-sub">${act.sub}</div>
-          </div>
+          <button type="button" class="modal-option-btn" data-action-id="${act.id}">
+            <div>
+              <div>${act.label}</div>
+              <div style="font-size: 11.5px; color: var(--jzn-muted); font-weight: 500; margin-top: 2px;">${act.sub}</div>
+            </div>
+            <span class="modal-option-arrow">➔</span>
+          </button>
         `
       ).join("");
 
+      modal.classList.add("open");
+    }
+
+    optionsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-action-id]");
+      if (!btn) return;
+      const act = ROLE_CONFIG.actions.find((a) => a.id === btn.dataset.actionId);
+      const cake = getCakeByName(selectedCake);
+
+      optionsEl.querySelectorAll(".modal-option-btn").forEach((b) => b.classList.remove("selected"));
+      btn.classList.add("selected");
+
+      resultEl.innerHTML = act.renderResult(cake);
+      resultEl.classList.add("show");
+
+      if (act.toast) {
+        showToast(act.toast, 2400);
+      }
+
       const badge = document.getElementById("cabinetSlotBadge0");
       if (badge) {
-        badge.textContent = "已查看 ✓";
+        badge.textContent = "已設定 ✓";
         badge.classList.add("handled");
       }
 
-      modal.classList.add("open");
       finishBtn.textContent = ROLE_CONFIG.finishBtn;
       finishBtn.style.display = "block";
-    }
+    });
+
+    resultEl.addEventListener("click", (e) => {
+      const copyBtn = e.target.closest("[data-copy-link]");
+      if (!copyBtn) return;
+      const link = copyBtn.dataset.copyLink;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).catch(() => {});
+      }
+      copyBtn.textContent = "已複製 ✓";
+      showToast("已複製 24 小時限時贈送卡連結！");
+    });
 
     closeBtn.addEventListener("click", () => modal.classList.remove("open"));
     modal.addEventListener("click", (e) => {

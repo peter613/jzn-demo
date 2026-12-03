@@ -1411,11 +1411,13 @@ body {
 
 .cake-modal-tag {
   display: inline-block;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
-  color: #111111;
-  background: transparent;
-  padding: 0;
+  color: var(--jzn-red);
+  background: rgba(166, 28, 28, 0.1);
+  border: 1px solid rgba(166, 28, 28, 0.22);
+  padding: 4px 12px;
+  border-radius: 999px;
 }
 
 .cake-modal-title {
@@ -1429,26 +1431,44 @@ body {
 .modal-options-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-top: 12px;
+  gap: 10px;
+  margin-top: 14px;
 }
 
-/* 純文字說明清單（無框線、無按鈕底色，避免受測者誤以為可點擊） */
-.modal-info-item {
+.modal-option-btn {
   width: 100%;
   text-align: left;
-  padding: 4px 2px;
-  color: #111111;
-  font-size: 14.5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(107, 66, 38, 0.24);
+  border-left: 4px solid var(--jzn-gold);
+  background: #FFFFFF;
+  color: var(--jzn-ink);
+  font-family: inherit;
+  font-size: 14px;
   font-weight: 700;
-  line-height: 1.45;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(107, 66, 38, 0.06);
+  transition: all 0.2s ease;
 }
 
-.modal-info-sub {
-  font-size: 12.5px;
-  color: #333333;
-  font-weight: 400;
-  margin-top: 2px;
+.modal-option-btn:hover,
+.modal-option-btn.selected {
+  border-color: var(--jzn-red);
+  border-left-color: var(--jzn-red);
+  background: rgba(166, 28, 28, 0.05);
+  color: var(--jzn-red);
+  box-shadow: 0 4px 14px rgba(166, 28, 28, 0.12);
+}
+
+.modal-option-arrow {
+  font-size: 15px;
+  color: var(--jzn-gold);
+  font-weight: 800;
 }
 
 .option-result-box {
