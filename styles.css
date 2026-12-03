@@ -153,7 +153,7 @@ body {
   flex: 1;
   display: none;
   flex-direction: column;
-  padding: 16px;
+  padding: 10px 14px 14px;
   animation: fadeSlideUp 0.4s ease forwards;
 }
 
@@ -1031,26 +1031,22 @@ body {
 
 .cabinet-viewport {
   width: 100%;
-  max-height: 310px; /* 鎖定櫥櫃視窗最大高度，確保下方糕餅露出來 */
   overflow: hidden;
   position: relative;
   border-radius: 18px;
   background: radial-gradient(circle at 50% 45%, #FFFDF8 0%, #F4ECE0 100%);
   border: 1px solid rgba(107, 66, 38, 0.14);
   box-shadow: inset 0 0 22px rgba(107, 66, 38, 0.06);
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
-/* 縮小比例以適應手機高度 */
+/* 讓 box.jpg 內的木櫃適度縮放並裁切上下白邊，確保手機首屏同時看見木櫃與下方糕餅 */
 .cabinet-stage {
   position: relative;
-  width: 175%;
+  width: 180%;
   left: 50%;
   transform: translateX(-50%);
-  margin-top: -6%;
-  margin-bottom: -4%;
+  margin-top: -11%;
+  margin-bottom: -5.5%;
 }
 
 .cabinet-img {
@@ -1147,20 +1143,19 @@ body {
 
 .slot-tap-badge {
   position: absolute;
-  bottom: -10px;
-  background: var(--jzn-red);
-  color: #fff;
-  font-size: 10px;
+  bottom: -14px;
+  background: transparent;
+  color: #111111;
+  font-size: 11px;
   font-weight: 800;
-  padding: 2px 7px;
-  border-radius: 999px;
+  padding: 0;
   white-space: nowrap;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+  text-shadow: 0 1px 4px rgba(255, 255, 255, 0.95);
   pointer-events: none;
 }
 
 .slot-tap-badge.handled {
-  background: var(--jzn-walnut);
+  color: #111111;
 }
 
 /* 飛行中的替身糕餅動畫 */
@@ -1179,15 +1174,15 @@ body {
 
 /* 下半部：等待上滑放入的糕餅托盤 */
 .swipe-tray {
-  margin-top: 12px;
+  margin-top: 8px;
   background: linear-gradient(180deg, #FFFDF9 0%, #F7EFE2 100%);
   border: 1.5px solid rgba(200, 155, 60, 0.45);
   border-radius: 18px;
-  padding: 14px;
+  padding: 10px 12px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   box-shadow: var(--shadow-soft);
   touch-action: none;
   user-select: none;
@@ -1397,12 +1392,11 @@ body {
 
 .cake-modal-tag {
   display: inline-block;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
-  color: var(--jzn-red);
-  background: rgba(166, 28, 28, 0.1);
-  padding: 4px 10px;
-  border-radius: 999px;
+  color: #111111;
+  background: transparent;
+  padding: 0;
 }
 
 .cake-modal-title {
@@ -1416,39 +1410,26 @@ body {
 .modal-options-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-top: 14px;
+  gap: 8px;
+  margin-top: 12px;
 }
 
-.modal-option-btn {
+/* 純文字說明清單（無框線、無按鈕底色，避免受測者誤以為可點擊） */
+.modal-info-item {
   width: 100%;
   text-align: left;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 13px 14px;
-  border-radius: 14px;
-  border: 1.5px solid rgba(107, 66, 38, 0.2);
-  background: #fff;
-  color: var(--jzn-ink);
-  font-family: inherit;
-  font-size: 14px;
+  padding: 4px 2px;
+  color: #111111;
+  font-size: 14.5px;
   font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s ease;
+  line-height: 1.45;
 }
 
-.modal-option-btn:hover,
-.modal-option-btn.selected {
-  border-color: var(--jzn-red);
-  background: rgba(166, 28, 28, 0.05);
-  color: var(--jzn-red);
-}
-
-.modal-option-arrow {
-  font-size: 15px;
-  color: var(--jzn-gold);
+.modal-info-sub {
+  font-size: 12.5px;
+  color: #333333;
+  font-weight: 400;
+  margin-top: 2px;
 }
 
 .option-result-box {
@@ -1698,7 +1679,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 5px;
   box-shadow: 0 8px 20px rgba(200, 155, 60, 0.18);
   touch-action: none;
   cursor: grab;
@@ -1767,8 +1748,8 @@ body {
 
 /* 送禮者：經典隨心禮（三選一）單圖展示 & 上滑動態提示 */
 .combo-gift-img {
-  width: 120px;
-  height: 164px;
+  width: 104px;
+  height: 104px;
   object-fit: contain;
   mix-blend-mode: multiply;
   pointer-events: none;
@@ -1880,62 +1861,3 @@ body {
   color: var(--jzn-red);
   transform: translateY(-1px);
 }
-
-/* === 精準修正補丁：不跑版高度調整 ＋ 去除隨心禮框框改純黑字 === */
-
-/* 1. 入櫃前：木櫃適度縮放（185%）讓下方糕餅露出來，且中央格位同步對齊 */
-.member-strip { display: none !important; }
-.cabinet-viewport {
-  max-height: 280px !important;
-  transition: max-height 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
-}
-.cabinet-stage {
-  width: 185% !important;
-  margin-top: -8% !important;
-  margin-bottom: -5% !important;
-  transition: width 0.45s ease, margin 0.45s ease !important;
-}
-
-/* 1-1. 入櫃後（加上 .expanded）：木櫃自動展開變大，直接填滿下方空白 */
-.cabinet-viewport.expanded {
-  max-height: 440px !important;
-}
-.cabinet-viewport.expanded .cabinet-stage {
-  width: 226% !important;
-  margin-top: -10% !important;
-  margin-bottom: -5% !important;
-}
-
-.combo-gift-img { width: 112px !important; height: 112px !important; }
-.blind-box-card { padding: 8px 12px !important; gap: 4px !important; }
-.swipe-tray { margin-top: 8px !important; padding: 10px !important; }
-
-/* 2. 去掉櫥櫃中央「經典隨心禮」的紅色小框框與發光邊框，改成無框純黑字 */
-.slot-tap-badge {
-  background: transparent !important;
-  color: #000000 !important;
-  box-shadow: none !important;
-  border: none !important;
-  font-size: 11px !important;
-  bottom: -14px !important;
-}
-.cabinet-slot.clickable-glow .cabinet-slot-img {
-  animation: none !important;
-  filter: none !important;
-}
-
-/* 3. 點開彈窗後，「【已選購・準備贈送】」與三個選項全部改純黑字、無按鈕框線 */
-.cake-modal-tag {
-  background: transparent !important;
-  color: #000000 !important;
-  padding: 0 !important;
-}
-.modal-option-btn {
-  border: none !important;
-  background: transparent !important;
-  padding: 6px 4px !important;
-  color: #000000 !important;
-  pointer-events: none !important;
-  box-shadow: none !important;
-}
-.modal-option-arrow { display: none !important; }
