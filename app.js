@@ -16,6 +16,7 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
       id: "pineapple",
       name: "鳳梨酥",
       img: "image/pineapple.jpg",
+      senderSlogan: "「長輩最愛・旺來好運零失誤首選」",
       slogan: "「經典不敗・酸甜金黃酥香一口入魂」",
       desc: "飽滿鳳梨果香與柔和奶油酥皮完美交織，下午茶配茶首選。"
     },
@@ -23,6 +24,7 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
       id: "green_bean",
       name: "綠豆椪",
       img: "image/green_bean.jpg",
+      senderSlogan: "「長輩最愛・三代同堂點頭率最高經典」",
       slogan: "「經典不敗・綿密清甜百年手作工藝」",
       desc: "細緻如雪的綠豆內餡搭配層層薄酥，清爽不甜膩的職人滋味。"
     },
@@ -30,6 +32,7 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
       id: "sun",
       name: "太陽餅",
       img: "image/sun.jpg",
+      senderSlogan: "「長輩最愛・甜蜜暖心午茶厚禮」",
       slogan: "「經典不敗・層層酥皮麥芽甜蜜滋味」",
       desc: "一口咬下酥脆千層外皮，感受麥芽糖餡在口中化開的幸福感。"
     }
@@ -282,12 +285,7 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
     function finishBinding() {
       clearTimeout(autoAdvanceTimer);
       if (memberOverlay) memberOverlay.classList.remove("show");
-      if (IS_SENDER) {
-        initSenderComboStage();
-        showStage(stepCabinetEl, 1);
-      } else {
-        showStage(step2El, 1);
-      }
+      showStage(step2El, 1);
     }
 
     bindTriggers.forEach((btn) => {
@@ -361,10 +359,10 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
   }
 
   // =========================================================
-  // 收禮者 Step 2：三選一輪播（經典不敗文案）
+  // Step 2：三款糕餅輪播（送禮者預覽＆看官網實品 ／ 收禮者三選一）
   // =========================================================
-  function initReceiverStep2() {
-    if (IS_SENDER || !step2El) return;
+  function initStep2Carousel() {
+    if (!step2El) return;
 
     const trackEl = document.getElementById("carouselTrack");
     const dotsEl = document.getElementById("carouselDots");
@@ -381,7 +379,7 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
             <img src="${cake.img}" alt="${cake.name}" class="cake-img" />
           </div>
           <h3 class="cake-name">${cake.name}</h3>
-          <p class="cake-slogan">${cake.slogan}</p>
+          <p class="cake-slogan">${IS_SENDER ? cake.senderSlogan : cake.slogan}</p>
           <p class="cake-desc">${cake.desc}</p>
           <a
             href="https://shop.jzn.com.tw/products?query=${encodeURIComponent(cake.name)}"
@@ -445,8 +443,12 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
       }
     });
 
-    // 三選一：點擊「就決定是這個了！」存入唯一彩蛋 selectedCake，直接進入上滑入櫃畫面
     actionBtn.addEventListener("click", () => {
+      if (IS_SENDER) {
+        initSenderComboStage();
+        showStage(stepCabinetEl, 2);
+        return;
+      }
       const picked = CAKES[currentSlide];
       selectedCake = picked.name;
       showToast(`已選擇「${selectedCake}」！向上滑動收藏入櫃`, 1800);
@@ -724,7 +726,7 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
 
   // 啟動所有模組
   initStep1();
-  initReceiverStep2();
+  initStep2Carousel();
   initCabinetInteractions();
   initRatingModal();
 })();

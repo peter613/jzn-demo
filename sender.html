@@ -20,8 +20,8 @@
     <!-- 進度指示 -->
     <nav class="step-tracker" aria-label="體驗進度">
       <span class="step-dot active">1. LINE 綁定</span>
-      <span class="step-dot">2. 經典隨心禮入櫃</span>
-      <span class="step-dot">3. 選擇履約方式</span>
+      <span class="step-dot">2. 瀏覽禮盒口味</span>
+      <span class="step-dot">3. 放入多寶閣</span>
     </nav>
 
     <!-- Step 1：加入會員（模擬 LINE 官方帳號綁定） -->
@@ -40,7 +40,36 @@
       </div>
     </section>
 
-    <!-- Step 2：經典隨心禮（三選一）上滑入櫃 ＋ 點擊查看履約方式 -->
+    <!-- Step 2：預覽「經典隨心禮」三款漢餅（可左右滑動與進官網看實品，無需選擇） -->
+    <section id="step2" class="stage-section">
+      <div class="step-prompt-box">
+        <p id="step2Prompt" class="step-prompt-text">
+          「經典隨心禮」內含以下 <strong>3 款</strong> 人氣漢餅，將由收禮者自由任選 1 款（您無需挑選）
+        </p>
+      </div>
+
+      <div class="carousel-hint-row">
+        <div class="hint-bubble">
+          <span>👈 左右滑動預覽糕餅 👉</span>
+        </div>
+      </div>
+
+      <div class="carousel-shell">
+        <button type="button" id="carouselPrev" class="carousel-arrow prev" aria-label="上一款糕餅">‹</button>
+        <div id="carouselViewport" class="carousel-viewport">
+          <div id="carouselTrack" class="carousel-track"></div>
+        </div>
+        <button type="button" id="carouselNext" class="carousel-arrow next" aria-label="下一款糕餅">›</button>
+      </div>
+
+      <div id="carouselDots" class="carousel-dots"></div>
+
+      <button type="button" id="step2ActionBtn" class="primary-btn">
+        前往放入「經典隨心禮」多寶閣 ➔
+      </button>
+    </section>
+
+    <!-- Step 3：經典隨心禮（三選一）上滑入櫃 ＋ 點擊查看履約方式 -->
     <section id="stepCabinet" class="stage-section">
       <div class="cabinet-section-top">
         <div class="cabinet-viewport">
@@ -102,7 +131,7 @@
           <h4>✨ 歡迎回到舊振南 LINE 生活圈</h4>
           <p>已自動同步會員資料，經典隨心禮（三選一）準備就緒！</p>
           <button type="button" id="continueFromMemberBtn" class="primary-btn" style="margin-top: 12px; padding: 10px 14px; font-size: 14px;">
-            前往放入多寶閣 ➔
+            前往瀏覽禮盒口味 ➔
           </button>
         </div>
       </div>
