@@ -20,7 +20,7 @@
     <!-- 進度指示 -->
     <nav class="step-tracker" aria-label="體驗進度">
       <span class="step-dot active">1. LINE 綁定</span>
-      <span class="step-dot">2. 盲盒放入多寶閣</span>
+      <span class="step-dot">2. 經典隨心禮入櫃</span>
       <span class="step-dot">3. 選擇履約方式</span>
     </nav>
 
@@ -40,12 +40,12 @@
       </div>
     </section>
 
-    <!-- Step 2：經典隨心盲盒上滑入櫃 ＋ 點擊選擇履約 -->
+    <!-- Step 2：經典隨心禮（三選一）上滑入櫃 ＋ 點擊選擇履約 -->
     <section id="stepCabinet" class="stage-section">
       <div class="member-strip">
         <img src="image/line_member.jpg" alt="LINE 會員狀態" class="member-strip-thumb" />
         <div class="member-strip-text">
-          <span>已綁定舊振南 LINE 會員</span>・經典漢餅隨心盲盒已備妥 ✨
+          <span>已綁定舊振南 LINE 會員</span>・經典隨心禮（三選一）已備妥 ✨
         </div>
       </div>
 
@@ -54,44 +54,40 @@
           <div class="cabinet-stage">
             <img src="image/box.jpg" alt="舊振南數位多寶閣木櫃" class="cabinet-img" />
 
-            <!-- 多寶閣中央大格（置入三款扇形重疊隨心盲盒） -->
-            <button type="button" id="cabinetSlot0" class="cabinet-slot slot-0 is-blind-box" data-slot-index="0" aria-label="點擊查看經典隨心盲盒">
-              <div id="cabinetFanWrap" class="cabinet-fan-wrap">
-                <img src="image/pineapple.jpg" alt="鳳梨酥" class="cabinet-fan-cake left" />
-                <img src="image/green_bean.jpg" alt="綠豆椪" class="cabinet-fan-cake center" />
-                <img src="image/sun.jpg" alt="太陽餅" class="cabinet-fan-cake right" />
-              </div>
+            <!-- 多寶閣中央大格（置入三合一經典隨心禮圖片） -->
+            <button type="button" id="cabinetSlot0" class="cabinet-slot slot-0 is-combo" data-slot-index="0" aria-label="點擊查看經典隨心禮（三選一）">
+              <img id="cabinetSlotImg0" src="image/three_in_one.jpg" alt="經典隨心禮（三選一）" class="cabinet-slot-img" />
               <span id="cabinetSlotBadge0" class="slot-tap-badge">點擊查看</span>
             </button>
           </div>
         </div>
       </div>
 
-      <!-- 下半部：扇形重疊「經典隨心盲盒」圖層組 ＋ 上滑入櫃 -->
+      <!-- 下半部：單張合體圖片 three_in_one.jpg ＋ 純上滑入櫃體驗 -->
       <div id="swipeTray" class="swipe-tray">
         <div class="hint-bubble">
           <span class="animated-hand-up">⬆️</span>
-          <span>手指按住盲盒向上滑動，將心意放入多寶閣</span>
+          <span>手指按住糕餅向上滑動，將心意放入多寶閣</span>
         </div>
 
-        <div id="blindBoxSwipeItem" class="blind-box-card">
+        <div id="comboGiftSwipeItem" class="blind-box-card">
           <div class="blind-box-slogan">
             長輩最愛・三款經典一次備齊，免猜口味零失誤
           </div>
 
-          <div id="trayFanGroup" class="blind-box-fan" aria-label="經典隨心盲盒：鳳梨酥、綠豆椪、太陽餅">
-            <img src="image/pineapple.jpg" alt="鳳梨酥" class="fan-cake left" />
-            <img src="image/green_bean.jpg" alt="綠豆椪" class="fan-cake center" />
-            <img src="image/sun.jpg" alt="太陽餅" class="fan-cake right" />
-          </div>
+          <img
+            id="trayComboImg"
+            src="image/three_in_one.jpg"
+            alt="經典隨心禮（三選一）：鳳梨酥、綠豆椪、太陽餅"
+            class="combo-gift-img"
+            draggable="false"
+          />
 
           <p class="blind-box-subcopy">
-            已選好經典漢餅隨心盲盒，將由收禮者自由挑選喜愛口味
+            已選好經典隨心禮，將由收禮者從三款人氣漢餅中自由挑選最愛口味
           </p>
 
-          <button type="button" id="pushBlindBoxBtn" class="push-cabinet-btn">
-            推入櫥櫃 ⬆️
-          </button>
+          <span class="swipe-up-cue">⌃ 按住卡片向上滑動放入 ⌃</span>
           <span class="placed-status-tag">已入櫃 ✓</span>
         </div>
       </div>
@@ -112,7 +108,7 @@
         <img src="image/line_member.jpg" alt="舊振南 LINE 會員歡迎畫面" class="member-welcome-banner" />
         <div class="member-welcome-body">
           <h4>✨ 歡迎回到舊振南 LINE 生活圈</h4>
-          <p>已自動同步會員資料，經典漢餅隨心盲盒準備就緒！</p>
+          <p>已自動同步會員資料，經典隨心禮（三選一）準備就緒！</p>
           <button type="button" id="continueFromMemberBtn" class="primary-btn" style="margin-top: 12px; padding: 10px 14px; font-size: 14px;">
             前往放入多寶閣 ➔
           </button>
@@ -120,7 +116,7 @@
       </div>
     </div>
 
-    <!-- 櫥櫃內盲盒互動卡片彈窗 -->
+    <!-- 櫥櫃內經典隨心禮互動卡片彈窗 -->
     <div id="cakeActionModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cakeModalTitle">
       <div class="modal-card">
         <button type="button" id="closeCakeModal" class="modal-close-btn" aria-label="關閉">✕</button>

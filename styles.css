@@ -523,7 +523,7 @@ body {
   height: 11.3%;
   border-radius: 12px;
   border: 2.5px solid var(--jzn-gold);
-  background:#fff;
+  background: rgba(200, 155, 60, 0.12);
   cursor: pointer;
   z-index: 10;
   animation: hotspotPulse 1.6s ease-in-out infinite;
@@ -564,9 +564,14 @@ body {
   pointer-events: none;
 }
 
-.line-floating-hint .hint-bubble {
+.line-floating-hint .hint-bubble,
+.line-floating-hint .hint-bubble.red-accent {
   pointer-events: auto;
   cursor: pointer;
+  background: #ffffff;
+  color: var(--jzn-red);
+  border-color: var(--jzn-gold);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
 }
 
 .line-floating-hint::after {
@@ -577,7 +582,7 @@ body {
   transform: translateX(-50%);
   border-left: 8px solid transparent;
   border-right: 8px solid transparent;
-  border-top: 8px solid var(--jzn-red);
+  border-top: 8px solid #ffffff;
 }
 
 /* 會員歡迎狀態橫幅 (line_member.jpg) */
@@ -1381,6 +1386,11 @@ body {
   mix-blend-mode: multiply;
 }
 
+.cake-modal-thumb.combo {
+  width: 130px;
+  height: 130px;
+}
+
 .cake-modal-tag {
   display: inline-block;
   font-size: 12px;
@@ -1751,10 +1761,46 @@ body {
   line-height: 1.45;
 }
 
-/* 櫥櫃中央八角格內的迷你扇形盲盒 */
-.cabinet-slot.slot-0.is-blind-box {
-  width: 11.6%;
-  top: 44.8%;
+/* 送禮者：經典隨心禮（三選一）單圖展示 & 上滑動態提示 */
+.combo-gift-img {
+  width: 164px;
+  height: 164px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 4px 10px rgba(59, 38, 24, 0.12));
+}
+
+.tray-cake-img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.swipe-up-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--jzn-red);
+  background: rgba(166, 28, 28, 0.08);
+  border: 1px dashed rgba(166, 28, 28, 0.35);
+  padding: 5px 12px;
+  border-radius: 999px;
+  animation: swipeUpHand 1.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.blind-box-card.placed .swipe-up-cue,
+.tray-cake-item.placed .swipe-up-cue {
+  display: none;
+}
+
+.cabinet-slot.slot-0.is-combo {
+  width: 10.6%;
+  top: 44.2%;
 }
 
 .cabinet-fan-wrap {
@@ -1803,4 +1849,30 @@ body {
               width 0.56s ease,
               height 0.56s ease,
               opacity 0.56s ease;
+}
+
+/* 收禮者選餅卡片：官網實品跳轉按鈕 */
+.official-shop-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 12px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(107, 66, 38, 0.28);
+  background: #FAF6F0;
+  color: var(--jzn-walnut);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
+
+.official-shop-link:hover,
+.official-shop-link:active {
+  background: rgba(200, 155, 60, 0.18);
+  border-color: var(--jzn-gold);
+  color: var(--jzn-red);
+  transform: translateY(-1px);
 }
