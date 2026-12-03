@@ -600,6 +600,8 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzG3yYR_W2mWq
       ).join("");
 
       modal.classList.add("open");
+      finishBtn.textContent = ROLE_CONFIG.finishBtn;
+      finishBtn.style.display = "block";
     }
 
     optionsEl.addEventListener("click", (e) => {
@@ -705,11 +707,7 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzG3yYR_W2mWq
 
       try {
         if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.startsWith("http")) {
-          await fetch(GOOGLE_SCRIPT_URL, {
-            method: "POST",
-            mode: "no-cors",
-            body: JSON.stringify(payload)
-          });
+          await fetch(`${GOOGLE_SCRIPT_URL}?${new URLSearchParams(payload).toString()}`, { mode: "no-cors" });
         } else {
           console.info("[原型模擬送出] Google Apps Script Payload:", payload);
         }

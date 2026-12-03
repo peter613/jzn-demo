@@ -1031,21 +1031,25 @@ body {
 
 .cabinet-viewport {
   width: 100%;
+  max-height: 310px; /* 鎖定櫥櫃視窗最大高度，確保下方糕餅露出來 */
   overflow: hidden;
   position: relative;
   border-radius: 18px;
   background: radial-gradient(circle at 50% 45%, #FFFDF8 0%, #F4ECE0 100%);
   border: 1px solid rgba(107, 66, 38, 0.14);
   box-shadow: inset 0 0 22px rgba(107, 66, 38, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-/* 讓 box.jpg 內的木櫃占滿 414px 視窗寬度，並精準對齊百分比格位 */
+/* 縮小比例以適應手機高度 */
 .cabinet-stage {
   position: relative;
-  width: 226%;
+  width: 175%;
   left: 50%;
   transform: translateX(-50%);
-  margin-top: -9%;
+  margin-top: -6%;
   margin-bottom: -4%;
 }
 
@@ -1690,7 +1694,7 @@ body {
   background: #FFFFFF;
   border: 1.5px solid rgba(200, 155, 60, 0.55);
   border-radius: 18px;
-  padding: 12px 12px 14px;
+  padding: 8px 12px 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1763,7 +1767,7 @@ body {
 
 /* 送禮者：經典隨心禮（三選一）單圖展示 & 上滑動態提示 */
 .combo-gift-img {
-  width: 164px;
+  width: 120px;
   height: 164px;
   object-fit: contain;
   mix-blend-mode: multiply;
@@ -1876,3 +1880,22 @@ body {
   color: var(--jzn-red);
   transform: translateY(-1px);
 }
+
+/* === 最低修改補丁：壓縮多寶閣高度讓手機一屏看見糕餅 === */
+.member-strip { display: none !important; }
+.cabinet-viewport { max-height: 270px !important; }
+.cabinet-stage { width: 155% !important; margin-top: -5% !important; }
+.combo-gift-img { width: 110px !important; height: 110px !important; }
+.blind-box-card { padding: 8px 12px !important; gap: 4px !important; }
+.swipe-tray { margin-top: 8px !important; padding: 10px !important; }
+
+/* === 最低修改補丁：選項改純黑字、去框線箭頭 === */
+.modal-option-btn {
+  border: none !important;
+  background: transparent !important;
+  padding: 6px 4px !important;
+  color: #000000 !important;
+  pointer-events: none !important;
+  box-shadow: none !important;
+}
+.modal-option-arrow { display: none !important; }
