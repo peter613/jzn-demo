@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>舊振南策略競賽・數位多寶閣互動原型體驗</title>
+  <title>舊振南・數位糕餅體驗</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -11,48 +11,34 @@
     <section class="home-scene">
       <div class="home-frame-border" aria-hidden="true"></div>
 
-      <!-- 第一幕：開場歡迎畫面（點擊任意處切換） -->
-      <div id="actWelcome" class="act-screen act-welcome" role="button" tabindex="0" aria-label="點擊螢幕任意處開始體驗">
-        <span class="welcome-badge">JIU ZHEN NAN · SINCE 1890</span>
+      <!-- 第一幕：極簡開場歡迎畫面 -->
+      <div id="actWelcome" class="act-screen act-welcome" role="button" tabindex="0" aria-label="點擊螢幕開始">
+        <div></div>
 
         <div class="welcome-logo-wrap">
           <img src="image/logo.jpg" alt="舊振南餅店標誌" class="welcome-logo" />
-          <div>
-            <h1 class="welcome-title">舊振南策略競賽・互動原型體驗</h1>
-            <p class="welcome-subtitle">數位多寶閣・一鍵傳遞百年漢餅心意</p>
-          </div>
+          <h1 class="welcome-title">舊振南・數位多寶閣</h1>
         </div>
 
-        <p class="tap-prompt">（點擊螢幕任意處開始體驗）</p>
+        <p class="tap-prompt">點擊螢幕開始</p>
       </div>
 
       <!-- 第二幕：雙向角色選擇畫面 -->
       <div id="actRoles" class="act-screen act-roles act-hidden">
         <div class="roles-header">
           <img src="image/logo.jpg" alt="舊振南標誌" class="roles-mini-logo" />
-          <div class="hint-bubble" aria-live="polite">
-            <span class="animated-hand-down">👇</span>
-            <span>點擊下方卡片選擇體驗視角</span>
-          </div>
-          <h2 class="roles-guide">請選擇您本次想體驗的身分視角</h2>
-          <p class="roles-subguide">體驗雙向送禮與收禮的數位多寶閣互動旅程</p>
+          <h2 class="roles-guide">選擇體驗身分</h2>
         </div>
 
         <div class="role-grid">
-          <!-- 左框框：送禮者 -->
           <a href="sender.html" class="role-card sender-card">
             <div class="role-icon-circle" aria-hidden="true">🎁</div>
             <h3 class="role-card-title">我是送禮者</h3>
-            <p class="role-card-sub">線上選品・傳遞心意</p>
-            <span class="role-card-cta">進入送禮體驗 ➔</span>
           </a>
 
-          <!-- 右框框：收禮者 -->
           <a href="receiver.html" class="role-card receiver-card">
             <div class="role-icon-circle" aria-hidden="true">🏮</div>
             <h3 class="role-card-title">我是收禮者</h3>
-            <p class="role-card-sub">點擊贈送卡・自選入櫃</p>
-            <span class="role-card-cta">開啟收禮體驗 ➔</span>
           </a>
         </div>
       </div>

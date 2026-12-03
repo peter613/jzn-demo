@@ -1,8 +1,6 @@
 /* =========================================================
    舊振南行銷策略競賽・數位多寶閣互動原型體驗
    共用互動邏輯與 Google Sheets 串接 (app.js)
-   - 送禮者：LINE 綁定 ➔ 經典隨心禮（三選一）上滑入櫃 ➔ 履約選項 ➔ 評分
-   - 收禮者：24hr 贈送卡 ➔ LINE 綁定 ➔ 三選一輪播 ➔ 上滑入櫃 ➔ 領取分享 ➔ 評分
    ========================================================= */
 
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__PqmaGMdLSdiHksAZwjLuLwq_-wuxMpLhKGPbO0w5OQj1EiunpT3sX3vOA/exec";
@@ -16,109 +14,45 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
       id: "pineapple",
       name: "鳳梨酥",
       img: "image/pineapple.jpg",
-      senderSlogan: "「長輩最愛・旺來好運零失誤首選」",
-      slogan: "「經典不敗・酸甜金黃酥香一口入魂」",
-      desc: "飽滿鳳梨果香與柔和奶油酥皮完美交織，下午茶配茶首選。"
+      senderSlogan: "傳情首選・金黃酸甜送上好運",
+      slogan: "經典不敗・酸甜金黃酥香"
     },
     {
       id: "green_bean",
       name: "綠豆椪",
       img: "image/green_bean.jpg",
-      senderSlogan: "「長輩最愛・三代同堂點頭率最高經典」",
-      slogan: "「經典不敗・綿密清甜百年手作工藝」",
-      desc: "細緻如雪的綠豆內餡搭配層層薄酥，清爽不甜膩的職人滋味。"
+      senderSlogan: "長輩最喜歡的綠豆椪・送禮零失誤",
+      slogan: "經典不敗・綿密清甜手作"
     },
     {
       id: "sun",
       name: "太陽餅",
       img: "image/sun.jpg",
-      senderSlogan: "「長輩最愛・甜蜜暖心午茶厚禮」",
-      slogan: "「經典不敗・層層酥皮麥芽甜蜜滋味」",
-      desc: "一口咬下酥脆千層外皮，感受麥芽糖餡在口中化開的幸福感。"
+      senderSlogan: "暖心厚禮・層層酥皮傳遞祝福",
+      slogan: "經典不敗・層層酥皮麥芽香"
     }
   ];
 
   const ROLE_CONFIG = {
     sender: {
       roleLabel: "送禮者",
-      cabinetHint: "👆 點擊櫥櫃裡的經典隨心禮，選擇送禮履約方式",
+      cabinetHint: "👆 點擊櫥櫃裡的經典隨心禮",
       modalTag: "【已選購・準備贈送】",
       modalTitle: "舊振南經典隨心禮（三選一）",
-      finishBtn: "完成送禮體驗，前往評分 ✨",
+      finishBtn: "前往評分 ✨",
       actions: [
-        {
-          id: "store_pickup",
-          label: "自選門市取貨",
-          sub: "最快 30 分鐘・跨店彈性取",
-          toast: "已預約「自選門市取貨」！",
-          renderResult: () => `
-            <strong>✅ 門市取貨預約確認</strong><br/>
-            已為您保留「舊振南高雄中正旗艦店」的<b>經典隨心禮（三選一）</b>取貨名額！憑 LINE 會員條碼即可快速領取。
-          `
-        },
-        {
-          id: "cold_delivery",
-          label: "低溫宅配到府",
-          sub: "新鮮鎖鮮・直送親友府上",
-          toast: "已建立「低溫宅配到府」配送單！",
-          renderResult: () => `
-            <strong>🚚 低溫宅配填單確認</strong><br/>
-            已建立<b>經典隨心禮（三選一）</b>低溫保鮮配送單，將由黑貓低溫宅急便於 2 個工作天內送達指定地址。
-          `
-        },
-        {
-          id: "gift_card_link",
-          label: "生成 24hr 贈送卡連結",
-          sub: "LINE 一鍵傳情・好友自選口味",
-          toast: "已生成 24 小時限時贈送卡連結！",
-          renderResult: () => `
-            <strong>🎁 已生成 24 小時限時贈送卡連結！</strong><br/>
-            好友點擊即可從鳳梨酥、綠豆椪、太陽餅中自選喜愛口味入櫃，超過 24 小時未領取將自動退回您的帳戶。
-            <div class="copy-link-row">
-              <input class="fake-link-input" type="text" readonly value="https://jzn.gift/24h/X8K9-2026" />
-              <button type="button" class="copy-btn" data-copy-link="https://jzn.gift/24h/X8K9-2026">複製連結</button>
-            </div>
-          `
-        }
+        "生成 24hr 贈送卡連結"
       ]
     },
     receiver: {
       roleLabel: "收禮者",
-      cabinetHint: "👆 點擊櫥櫃裡收到的糕餅，選擇領取或分享",
+      cabinetHint: "👆 點擊櫥櫃裡的糕餅",
       modalTag: "【好友贈送・已收到的心意】",
-      finishBtn: "完成收禮體驗，前往評分 ✨",
+      finishBtn: "前往評分 ✨",
       actions: [
-        {
-          id: "store_redeem",
-          label: "自選門市兌換領取",
-          sub: "全台百貨/旗艦店皆可核銷",
-          toast: "已產生門市兌換電子條碼！",
-          renderResult: (cake) => `
-            <strong>🏪 門市兌換核銷條碼已產生</strong><br/>
-            請於任意舊振南門市出示下方條碼，即可免費兌換領取「舊振南招牌${cake.name}」！
-            <div class="barcode-sim">|||| || ||| |||| | JZN-8901-FREE</div>
-          `
-        },
-        {
-          id: "home_delivery",
-          label: "預約宅配到府",
-          sub: "好友已買單・免運直送到家",
-          toast: "已完成免運宅配預約！",
-          renderResult: (cake) => `
-            <strong>📦 免運宅配預約確認</strong><br/>
-            您的「舊振南招牌${cake.name}」已排入專車配送，預計 2～3 日內送達府上，完全免運費！
-          `
-        },
-        {
-          id: "share_card",
-          label: "轉傳分享卡（彼此獲得優惠）",
-          sub: "LINE 票券夾分享・雙向折價券",
-          toast: "✨ 已從 LINE 票券夾發送雙向分享卡，好友下單雙方同享優惠！",
-          renderResult: () => `
-            <strong>✨ 已從 LINE 票券夾發送雙向分享卡！</strong><br/>
-            好友下單雙方同享優惠，一人領餅、雙人共享舊振南百年好味道！
-          `
-        }
+        "1. 自選門市兌換領取",
+        "2. 預約宅配到府",
+        "3. 轉傳分享卡（彼此獲得優惠）"
       ]
     }
   }[ROLE];
@@ -140,14 +74,14 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
   const toastEl = document.getElementById("toast");
   const stepDots = document.querySelectorAll(".step-dot");
   const step1El = document.getElementById("step1");
-  const step2El = document.getElementById("step2"); // 僅 receiver.html 存在
+  const step2El = document.getElementById("step2");
   const stepCabinetEl = document.getElementById("stepCabinet");
 
   // =========================================================
   // 工具函式：Toast 與步驟指示切換
   // =========================================================
   let toastTimer = null;
-  function showToast(msg, duration = 2200) {
+  function showToast(msg, duration = 2000) {
     if (!toastEl) return;
     toastEl.textContent = msg;
     toastEl.classList.add("show");
@@ -176,23 +110,31 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
     return CAKES.find((c) => c.name === name) || CAKES[0];
   }
 
-  // 共用上滑手勢偵測（純上滑體驗：支援手機觸控與桌面滑鼠向上拖曳，deltaY < -35px 觸發）
-  function attachSwipeUp(cardEl, isPlacedFn, onTrigger) {
-    if (!cardEl) return;
+  // =========================================================
+  // 連續上滑手勢（底座固定不動，僅糕餅圖片跟隨手指並從放手座標飛入）
+  // =========================================================
+  function attachSwipeUp(cardEl, imgEl, isPlacedFn, onTrigger) {
+    if (!cardEl || !imgEl) return;
     let startY = 0;
+    let lastDy = 0;
     let tracking = false;
 
     const onStart = (clientY) => {
       if (isPlacedFn()) return;
       startY = clientY;
+      lastDy = 0;
       tracking = true;
+      imgEl.style.transition = "none";
     };
 
     const onMove = (clientY) => {
       if (!tracking || isPlacedFn()) return;
-      const dy = clientY - startY;
-      if (dy < 0) {
-        cardEl.style.transform = `translateY(${Math.max(dy * 0.45, -56)}px) scale(1.03)`;
+      lastDy = clientY - startY;
+      if (lastDy < 0) {
+        const clampedY = Math.max(lastDy, -260);
+        imgEl.style.transform = `translateY(${clampedY}px) scale(1.06)`;
+      } else {
+        imgEl.style.transform = "";
       }
     };
 
@@ -200,9 +142,14 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
       if (!tracking) return;
       tracking = false;
       const dy = clientY - startY;
-      cardEl.style.transform = "";
       if (dy < -35 && !isPlacedFn()) {
-        onTrigger();
+        // 取得當下手指停留的即時座標再無縫起飛
+        const releaseRect = imgEl.getBoundingClientRect();
+        imgEl.style.opacity = "0";
+        onTrigger(releaseRect);
+      } else {
+        imgEl.style.transition = "transform 0.22s ease";
+        imgEl.style.transform = "";
       }
     };
 
@@ -242,6 +189,43 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
       if (!tracking) return;
       onEnd(e.clientY);
     });
+  }
+
+  // 共用連續拋物線飛入多寶閣動畫
+  function flyImageToCabinet(srcImg, releaseRect, slotImg, slotBtn, toastMsg) {
+    const swipeTray = document.getElementById("swipeTray");
+    const dstRect = slotImg.getBoundingClientRect();
+
+    const ghost = document.createElement("img");
+    ghost.src = srcImg.src;
+    ghost.className = "flying-cake-ghost";
+    ghost.style.left = `${releaseRect.left}px`;
+    ghost.style.top = `${releaseRect.top}px`;
+    ghost.style.width = `${releaseRect.width}px`;
+    ghost.style.height = `${releaseRect.height}px`;
+    ghost.style.transition =
+      "left 0.48s cubic-bezier(0.22, 1, 0.36, 1), top 0.48s cubic-bezier(0.12, 0.92, 0.28, 1.04), width 0.48s ease, height 0.48s ease";
+    document.body.appendChild(ghost);
+
+    // 同步平滑收合下方托盤（不留虛化空框）
+    swipeTray.classList.add("collapsing");
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        ghost.style.left = `${dstRect.left}px`;
+        ghost.style.top = `${dstRect.top}px`;
+        ghost.style.width = `${dstRect.width}px`;
+        ghost.style.height = `${dstRect.height}px`;
+      });
+    });
+
+    setTimeout(() => {
+      ghost.remove();
+      swipeTray.style.display = "none";
+      slotBtn.classList.add("placed", "gold-flash");
+      showToast(toastMsg, 1600);
+      onCabinetPlaced();
+    }, 480);
   }
 
   // =========================================================
@@ -292,12 +276,12 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
       btn.addEventListener("click", () => {
         if (boundOnce) return;
         boundOnce = true;
-        showToast("已成功綁定舊振南 LINE 會員！", 1800);
+        showToast("已成功綁定舊振南 LINE 會員！", 1600);
         if (memberOverlay) {
           memberOverlay.classList.add("show");
-          autoAdvanceTimer = setTimeout(finishBinding, 1500);
+          autoAdvanceTimer = setTimeout(finishBinding, 1400);
         } else {
-          setTimeout(finishBinding, 700);
+          setTimeout(finishBinding, 650);
         }
       });
     });
@@ -305,57 +289,6 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
     if (continueFromMemberBtn) {
       continueFromMemberBtn.addEventListener("click", finishBinding);
     }
-  }
-
-  // =========================================================
-  // 送禮者流程：經典隨心禮（三選一）上滑入櫃（飛入中央大格）
-  // =========================================================
-  function initSenderComboStage() {
-    isPlacedInCabinet = false;
-    const comboCard = document.getElementById("comboGiftSwipeItem");
-    const trayComboImg = document.getElementById("trayComboImg");
-    const slotImg = document.getElementById("cabinetSlotImg0");
-    const slotBtn = document.getElementById("cabinetSlot0");
-
-    attachSwipeUp(
-      comboCard,
-      () => isPlacedInCabinet,
-      () => {
-        if (isPlacedInCabinet) return;
-        isPlacedInCabinet = true;
-
-        const srcRect = trayComboImg.getBoundingClientRect();
-        const dstRect = slotImg.getBoundingClientRect();
-
-        comboCard.classList.add("placed");
-
-        // 飛入多寶閣中央大格動畫
-        const ghost = document.createElement("img");
-        ghost.src = trayComboImg.src;
-        ghost.className = "flying-cake-ghost";
-        ghost.style.left = `${srcRect.left}px`;
-        ghost.style.top = `${srcRect.top}px`;
-        ghost.style.width = `${srcRect.width}px`;
-        ghost.style.height = `${srcRect.height}px`;
-        document.body.appendChild(ghost);
-
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            ghost.style.left = `${dstRect.left}px`;
-            ghost.style.top = `${dstRect.top}px`;
-            ghost.style.width = `${dstRect.width}px`;
-            ghost.style.height = `${dstRect.height}px`;
-          });
-        });
-
-        setTimeout(() => {
-          ghost.remove();
-          slotBtn.classList.add("placed", "fly-animate");
-          showToast("「經典隨心禮（三選一）」已放入多寶閣！", 1600);
-          onCabinetPlaced();
-        }, 560);
-      }
-    );
   }
 
   // =========================================================
@@ -380,15 +313,16 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
           </div>
           <h3 class="cake-name">${cake.name}</h3>
           <p class="cake-slogan">${IS_SENDER ? cake.senderSlogan : cake.slogan}</p>
-          <p class="cake-desc">${cake.desc}</p>
-          <a
-            href="https://shop.jzn.com.tw/products?query=${encodeURIComponent(cake.name)}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="official-shop-link"
-          >
-            🔍 點我進官網看「${cake.name}」實品 ↗
-          </a>
+          <div>
+            <a
+              href="https://shop.jzn.com.tw/products?query=${encodeURIComponent(cake.name)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="official-shop-link"
+            >
+              🔍 點我進官網看「${cake.name}」實品 ↗
+            </a>
+          </div>
         </article>
       </div>
     `
@@ -451,7 +385,6 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
       }
       const picked = CAKES[currentSlide];
       selectedCake = picked.name;
-      showToast(`已選擇「${selectedCake}」！向上滑動收藏入櫃`, 1800);
       prepareReceiverCabinetStage();
       showStage(stepCabinetEl, 2);
     });
@@ -460,7 +393,41 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
   }
 
   // =========================================================
-  // 收禮者 Step 3：單一糕餅上滑飛入多寶閣中央大格
+  // 送禮者 Step 3：經典隨心禮（三選一）連續上滑入櫃
+  // =========================================================
+  function initSenderComboStage() {
+    isPlacedInCabinet = false;
+    const comboCard = document.getElementById("comboGiftSwipeItem");
+    const trayComboImg = document.getElementById("trayComboImg");
+    const slotImg = document.getElementById("cabinetSlotImg0");
+    const slotBtn = document.getElementById("cabinetSlot0");
+    const swipeTray = document.getElementById("swipeTray");
+
+    swipeTray.style.display = "flex";
+    swipeTray.classList.remove("collapsing");
+    trayComboImg.style.opacity = "1";
+    trayComboImg.style.transform = "";
+
+    attachSwipeUp(
+      comboCard,
+      trayComboImg,
+      () => isPlacedInCabinet,
+      (releaseRect) => {
+        if (isPlacedInCabinet) return;
+        isPlacedInCabinet = true;
+        flyImageToCabinet(
+          trayComboImg,
+          releaseRect,
+          slotImg,
+          slotBtn,
+          "「經典隨心禮（三選一）」已放入多寶閣！"
+        );
+      }
+    );
+  }
+
+  // =========================================================
+  // 收禮者 Step 3：單一糕餅連續上滑入櫃
   // =========================================================
   function prepareReceiverCabinetStage() {
     isPlacedInCabinet = false;
@@ -475,21 +442,21 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
     const slotBadge = document.getElementById("cabinetSlotBadge0");
 
     swipeTray.style.display = "flex";
+    swipeTray.classList.remove("collapsing");
     completeBar.classList.remove("show");
     finishBtn.style.display = "none";
 
     slotImg.src = cake.img;
     slotImg.alt = cake.name;
-    slotBtn.classList.remove("placed", "fly-animate", "clickable-glow");
+    slotBtn.classList.remove("placed", "gold-flash", "clickable-glow");
     slotBadge.textContent = "點擊查看";
     slotBadge.classList.remove("handled");
 
     trayRow.innerHTML = `
       <div class="tray-cake-item active-target" id="trayItem0">
-        <img src="${cake.img}" alt="${cake.name}" class="tray-cake-img" id="trayImg0" draggable="false" />
+        <img src="${cake.img}" alt="${cake.name}" class="tray-cake-img swipe-follow-img" id="trayImg0" draggable="false" />
         <span class="tray-cake-label">${cake.name}</span>
-        <span class="swipe-up-cue">⌃ 按住向上滑動放入 ⌃</span>
-        <span class="placed-status-tag">已入櫃 ✓</span>
+        <span class="swipe-up-cue">⬆️ 按住糕餅向上滑入櫥櫃</span>
       </div>
     `;
 
@@ -498,63 +465,35 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
 
     attachSwipeUp(
       trayItem,
+      trayImg,
       () => isPlacedInCabinet,
-      () => {
+      (releaseRect) => {
         if (isPlacedInCabinet) return;
         isPlacedInCabinet = true;
-
-        const srcRect = trayImg.getBoundingClientRect();
-        const dstRect = slotImg.getBoundingClientRect();
-
-        trayItem.classList.add("placed");
-        trayItem.classList.remove("active-target");
-
-        const ghost = document.createElement("img");
-        ghost.src = trayImg.src;
-        ghost.className = "flying-cake-ghost";
-        ghost.style.left = `${srcRect.left}px`;
-        ghost.style.top = `${srcRect.top}px`;
-        ghost.style.width = `${srcRect.width}px`;
-        ghost.style.height = `${srcRect.height}px`;
-        document.body.appendChild(ghost);
-
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            ghost.style.left = `${dstRect.left}px`;
-            ghost.style.top = `${dstRect.top}px`;
-            ghost.style.width = `${dstRect.width}px`;
-            ghost.style.height = `${dstRect.height}px`;
-          });
-        });
-
-        setTimeout(() => {
-          ghost.remove();
-          slotBtn.classList.add("placed", "fly-animate");
-          showToast(`「${cake.name}」已放入個人多寶閣！`, 1500);
-          onCabinetPlaced();
-        }, 560);
+        flyImageToCabinet(
+          trayImg,
+          releaseRect,
+          slotImg,
+          slotBtn,
+          `「${cake.name}」已放入個人多寶閣！`
+        );
       }
     );
   }
 
   function onCabinetPlaced() {
-    const swipeTray = document.getElementById("swipeTray");
     const completeBar = document.getElementById("cabinetCompleteBar");
     const completeHint = document.getElementById("cabinetCompleteHint");
     const slotBtn = document.getElementById("cabinetSlot0");
 
-    completeHint.innerHTML = `<span class="animated-hand-up">👆</span><span>${ROLE_CONFIG.cabinetHint.replace("👆 ", "")}</span>`;
-    if (IS_SENDER) setTrackerStep(2);
-
-    setTimeout(() => {
-      swipeTray.style.display = "none";
-      completeBar.classList.add("show");
-      slotBtn.classList.add("clickable-glow");
-    }, 360);
+    completeHint.textContent = ROLE_CONFIG.cabinetHint;
+    setTrackerStep(2);
+    completeBar.classList.add("show");
+    slotBtn.classList.add("clickable-glow");
   }
 
   // =========================================================
-  // 櫥櫃內糕餅／經典隨心禮點擊彈窗
+  // 櫥櫃內糕餅／經典隨心禮點擊彈窗（純黑字條列 ＋ 前往評分）
   // =========================================================
   function initCabinetInteractions() {
     const modal = document.getElementById("cakeActionModal");
@@ -563,7 +502,7 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
     const tagEl = document.getElementById("cakeModalTag");
     const titleEl = document.getElementById("cakeModalTitle");
     const optionsEl = document.getElementById("cakeModalOptions");
-    const resultEl = document.getElementById("cakeOptionResult");
+    const modalGoRatingBtn = document.getElementById("modalGoRatingBtn");
     const finishBtn = document.getElementById("finishExperienceBtn");
     const slotBtn = document.getElementById("cabinetSlot0");
 
@@ -587,60 +526,29 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
         titleEl.textContent = `舊振南招牌${cake.name}`;
       }
 
-      resultEl.classList.remove("show");
-      resultEl.innerHTML = "";
-
-      optionsEl.innerHTML = ROLE_CONFIG.actions.map(
-        (act) => `
-          <button type="button" class="modal-option-btn" data-action-id="${act.id}">
-            <div>
-              <div>${act.label}</div>
-              <div style="font-size: 11.5px; color: var(--jzn-muted); font-weight: 500; margin-top: 2px;">${act.sub}</div>
-            </div>
-            <span class="modal-option-arrow">➔</span>
-          </button>
-        `
-      ).join("");
-
-      modal.classList.add("open");
-    }
-
-    optionsEl.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-action-id]");
-      if (!btn) return;
-      const act = ROLE_CONFIG.actions.find((a) => a.id === btn.dataset.actionId);
-      const cake = getCakeByName(selectedCake);
-
-      optionsEl.querySelectorAll(".modal-option-btn").forEach((b) => b.classList.remove("selected"));
-      btn.classList.add("selected");
-
-      resultEl.innerHTML = act.renderResult(cake);
-      resultEl.classList.add("show");
-
-      if (act.toast) {
-        showToast(act.toast, 2400);
-      }
+      optionsEl.innerHTML = ROLE_CONFIG.actions
+        .map((label) => `<div class="modal-info-item">• ${label}</div>`)
+        .join("");
 
       const badge = document.getElementById("cabinetSlotBadge0");
       if (badge) {
-        badge.textContent = "已設定 ✓";
+        badge.textContent = "已查看 ✓";
         badge.classList.add("handled");
       }
 
+      modal.classList.add("open");
       finishBtn.textContent = ROLE_CONFIG.finishBtn;
       finishBtn.style.display = "block";
-    });
+    }
 
-    resultEl.addEventListener("click", (e) => {
-      const copyBtn = e.target.closest("[data-copy-link]");
-      if (!copyBtn) return;
-      const link = copyBtn.dataset.copyLink;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(link).catch(() => {});
-      }
-      copyBtn.textContent = "已複製 ✓";
-      showToast("已複製 24 小時限時贈送卡連結！");
-    });
+    function openRatingFromModal() {
+      modal.classList.remove("open");
+      document.getElementById("ratingModal").classList.add("open");
+    }
+
+    if (modalGoRatingBtn) {
+      modalGoRatingBtn.addEventListener("click", openRatingFromModal);
+    }
 
     closeBtn.addEventListener("click", () => modal.classList.remove("open"));
     modal.addEventListener("click", (e) => {
@@ -653,7 +561,7 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
   }
 
   // =========================================================
-  // 共用評分彈窗 ＆ Google Sheets Webhook 串接
+  // 共用評分彈窗 ＆ Google Sheets Webhook 串接（維持 GET 傳送不變）
   // =========================================================
   function initRatingModal() {
     const ratingModal = document.getElementById("ratingModal");

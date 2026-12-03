@@ -482,24 +482,9 @@ body {
   }
 }
 
-.animated-hand-up {
-  display: inline-block;
-  animation: swipeUpHand 1.4s ease-in-out infinite;
-}
-
-@keyframes swipeUpHand {
-  0%, 100% { transform: translateY(3px); }
-  50% { transform: translateY(-5px); }
-}
-
+.animated-hand-up,
 .animated-hand-down {
   display: inline-block;
-  animation: pointDownHand 1.3s ease-in-out infinite;
-}
-
-@keyframes pointDownHand {
-  0%, 100% { transform: translateY(-2px); }
-  50% { transform: translateY(4px); }
 }
 
 /* =========================================================
@@ -1117,22 +1102,19 @@ body {
   animation: cubbyCakePulse 1.8s ease-in-out infinite;
 }
 
-.cabinet-slot.fly-animate {
-  animation: bounceInCubby 0.65s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+.cabinet-slot.gold-flash {
+  animation: cubbyGoldFlash 0.85s ease-out forwards;
 }
 
-@keyframes bounceInCubby {
+@keyframes cubbyGoldFlash {
   0% {
-    opacity: 0;
-    transform: translate(-50%, 60%) scale(1.55);
+    filter: drop-shadow(0 0 0 rgba(200, 155, 60, 0));
   }
-  65% {
-    opacity: 1;
-    transform: translate(-50%, -58%) scale(0.96);
+  35% {
+    filter: drop-shadow(0 0 20px rgba(200, 155, 60, 0.98)) drop-shadow(0 0 10px rgba(255, 224, 130, 0.9));
   }
   100% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
+    filter: drop-shadow(0 3px 5px rgba(59, 38, 24, 0.25));
   }
 }
 
@@ -1178,7 +1160,7 @@ body {
               opacity 0.56s ease;
 }
 
-/* 下半部：等待上滑放入的糕餅托盤 */
+/* 下半部：等待上滑放入的糕餅托盤（底座固定、圖片跟隨手指可超出邊界） */
 .swipe-tray {
   margin-top: 8px;
   background: linear-gradient(180deg, #FFFDF9 0%, #F7EFE2 100%);
@@ -1192,6 +1174,20 @@ body {
   box-shadow: var(--shadow-soft);
   touch-action: none;
   user-select: none;
+  overflow: visible;
+  max-height: 360px;
+  transition: max-height 0.36s ease, opacity 0.32s ease, margin 0.36s ease, padding 0.36s ease;
+}
+
+.swipe-tray.collapsing {
+  max-height: 0;
+  opacity: 0;
+  margin-top: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-width: 0;
+  overflow: hidden;
+  pointer-events: none;
 }
 
 .tray-cakes-row {
@@ -1231,11 +1227,14 @@ body {
 }
 
 .tray-cake-img {
-  width: 82px;
-  height: 82px;
+  width: 86px;
+  height: 86px;
   object-fit: contain;
   mix-blend-mode: multiply;
   pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  will-change: transform;
 }
 
 .tray-cake-label {
@@ -1431,44 +1430,19 @@ body {
 .modal-options-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-top: 14px;
+  gap: 8px;
+  margin-top: 12px;
 }
 
-.modal-option-btn {
+/* 純黑字條列（無按鈕邊框與箭頭） */
+.modal-info-item {
   width: 100%;
   text-align: left;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 13px 14px;
-  border-radius: 14px;
-  border: 1.5px solid rgba(107, 66, 38, 0.24);
-  border-left: 4px solid var(--jzn-gold);
-  background: #FFFFFF;
-  color: var(--jzn-ink);
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: 0 3px 10px rgba(107, 66, 38, 0.06);
-  transition: all 0.2s ease;
-}
-
-.modal-option-btn:hover,
-.modal-option-btn.selected {
-  border-color: var(--jzn-red);
-  border-left-color: var(--jzn-red);
-  background: rgba(166, 28, 28, 0.05);
-  color: var(--jzn-red);
-  box-shadow: 0 4px 14px rgba(166, 28, 28, 0.12);
-}
-
-.modal-option-arrow {
+  padding: 6px 4px;
+  color: #111111;
   font-size: 15px;
-  color: var(--jzn-gold);
-  font-weight: 800;
+  font-weight: 700;
+  line-height: 1.5;
 }
 
 .option-result-box {
@@ -1806,15 +1780,15 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 800;
   color: var(--jzn-red);
-  background: rgba(166, 28, 28, 0.08);
-  border: 1px dashed rgba(166, 28, 28, 0.35);
-  padding: 5px 12px;
-  border-radius: 999px;
-  animation: swipeUpHand 1.4s ease-in-out infinite;
+  padding: 4px 8px;
   pointer-events: none;
+}
+
+.swipe-follow-img {
+  will-change: transform;
 }
 
 .blind-box-card.placed .swipe-up-cue,

@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>我是收禮者・舊振南數位多寶閣</title>
+  <title>我是收禮者・舊振南數位糕餅體驗</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body data-role="receiver">
@@ -13,41 +13,33 @@
     <header class="top-bar">
       <a href="index.html" class="top-bar-brand" title="返回首頁">
         <img src="image/logo.jpg" alt="舊振南" class="top-bar-logo" />
-        <span>舊振南・數位多寶閣</span>
+        <span>舊振南・數位糕餅體驗</span>
       </a>
-      <span class="role-pill receiver">🏮 收禮者視角</span>
+      <span class="role-pill receiver">收禮者</span>
     </header>
 
     <!-- 進度指示 -->
     <nav class="step-tracker" aria-label="體驗進度">
       <span class="step-dot active">1. 開卡綁定</span>
-      <span class="step-dot">2. 挑選心儀口味</span>
+      <span class="step-dot">2. 挑選口味</span>
       <span class="step-dot">3. 放入多寶閣</span>
     </nav>
 
-    <!-- Step 1：收到 24 小時限時贈送卡 ➔ 加入會員（模擬 LINE 綁定） -->
+    <!-- Step 1：收到 24 小時限時贈送卡 ➔ LINE 綁定 -->
     <section id="step1" class="stage-section full-bleed active">
-      <!-- 子階段 1A：好友贈送卡開場 -->
+      <!-- 子階段 1A：極簡贈送卡開場（無頂部氣泡與黃黑條紋） -->
       <div id="giftCardSubstep" class="gift-card-stage">
-        <div class="hint-bubble red-accent">
-          <span class="animated-hand-down">👇</span>
-          <span>您收到一份限時心意！點擊下方按鈕開啟禮盒</span>
-        </div>
-
         <article class="gift-card-box">
-          <div class="gift-card-ribbon" aria-hidden="true"></div>
           <img src="image/logo.jpg" alt="舊振南" class="gift-card-logo" />
-          <span class="gift-card-badge">💌 24 小時限時數位贈送卡</span>
-          <h2 class="gift-card-title">好友傳來的舊振南<br />24 小時限時贈送卡</h2>
-          <p class="gift-card-desc">好友送上一份經典隨心禮，快於期限內親自挑選 1 款最想吃的經典漢餅收藏入櫃！</p>
+          <h2 class="gift-card-title">好友送你一份舊振南心意</h2>
 
           <div class="countdown-box">
-            <span>剩餘領取時間</span>
+            <span>剩餘時間</span>
             <span id="giftCountdown" class="countdown-time">23:59:48</span>
           </div>
 
           <button type="button" id="openGiftCardBtn" class="primary-btn">
-            點擊開啟禮盒 🎁
+            開啟禮盒
           </button>
         </article>
       </div>
@@ -57,35 +49,22 @@
         <img src="image/line_addin.jpg" alt="舊振南 LINE 官方帳號" class="line-bg-img" />
 
         <div class="line-floating-hint">
-          <div class="hint-bubble red-accent" data-line-bind>
-            <span>👆 點擊綁定 LINE 會員領取心意</span>
+          <div class="hint-bubble" data-line-bind>
+            <span>👆 點擊綁定 LINE 領取</span>
           </div>
         </div>
 
-        <button type="button" class="line-hotspot" data-line-bind aria-label="點擊綁定 LINE 會員領取心意"></button>
+        <button type="button" class="line-hotspot" data-line-bind aria-label="點擊綁定 LINE 領取"></button>
         <button type="button" class="line-hotspot-top" data-line-bind aria-label="點擊聊天完成綁定"></button>
       </div>
     </section>
 
-    <!-- Step 2：收禮者自選口味（三選一 ＋ 經典不敗客製標語） -->
+    <!-- Step 2：收禮者自選口味（三選一） -->
     <section id="step2" class="stage-section">
-      <div class="member-strip">
-        <img src="image/line_member.jpg" alt="LINE 會員狀態" class="member-strip-thumb" />
-        <div class="member-strip-text">
-          <span>已綁定舊振南 LINE 會員</span>・贈送卡已存入您的個人禮匣 ✨
-        </div>
-      </div>
-
       <div class="step-prompt-box">
         <p id="step2Prompt" class="step-prompt-text">
-          好友請你吃餅！請左右滑動瀏覽，自選 <strong>1 款</strong> 最喜歡的經典口味
+          👈 左右滑動自選 1 款口味 👉
         </p>
-      </div>
-
-      <div class="carousel-hint-row">
-        <div class="hint-bubble">
-          <span>👈 左右滑動挑選糕餅 👉</span>
-        </div>
       </div>
 
       <div class="carousel-shell">
@@ -103,7 +82,7 @@
       </button>
     </section>
 
-    <!-- Step 3：上滑飛入個人多寶閣中央大格 ＋ 數位糕餅互動 -->
+    <!-- Step 3：上滑飛入個人多寶閣中央大格 -->
     <section id="stepCabinet" class="stage-section">
       <div class="cabinet-section-top">
         <div class="cabinet-viewport">
@@ -119,36 +98,31 @@
       </div>
 
       <div id="swipeTray" class="swipe-tray">
-        <div class="hint-bubble">
-          <span class="animated-hand-up">⬆️</span>
-          <span>手指按住糕餅向上滑動，將心意放入多寶閣</span>
-        </div>
         <div id="trayCakesRow" class="tray-cakes-row"></div>
       </div>
 
       <div id="cabinetCompleteBar" class="cabinet-complete-bar">
         <div id="cabinetCompleteHint" class="cabinet-plain-hint"></div>
         <button type="button" id="finishExperienceBtn" class="primary-btn gold-theme" style="display: none;">
-          完成收禮體驗，前往評分 ✨
+          前往評分 ✨
         </button>
       </div>
     </section>
 
-    <!-- LINE 會員歡迎狀態橫幅彈窗 (line_member.jpg) -->
+    <!-- LINE 會員歡迎狀態彈窗 (line_member.jpg) -->
     <div id="memberWelcomeOverlay" class="member-welcome-overlay">
       <div class="member-welcome-card">
         <img src="image/line_member.jpg" alt="舊振南 LINE 會員歡迎畫面" class="member-welcome-banner" />
         <div class="member-welcome-body">
-          <h4>✨ 已綁定舊振南 LINE 會員</h4>
-          <p>立即從三款經典口味中，挑出最想吃的一款漢餅吧！</p>
-          <button type="button" id="continueFromMemberBtn" class="primary-btn" style="margin-top: 12px; padding: 10px 14px; font-size: 14px;">
-            立即挑選口味 ➔
+          <h4>已綁定舊振南 LINE 會員</h4>
+          <button type="button" id="continueFromMemberBtn" class="primary-btn" style="margin-top: 10px; padding: 10px 14px; font-size: 14px;">
+            繼續 ➔
           </button>
         </div>
       </div>
     </div>
 
-    <!-- 櫥櫃內糕餅互動卡片彈窗 -->
+    <!-- 櫥櫃內糕餅互動卡片彈窗（純黑字條列 ＋ 前往評分） -->
     <div id="cakeActionModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cakeModalTitle">
       <div class="modal-card">
         <button type="button" id="closeCakeModal" class="modal-close-btn" aria-label="關閉">✕</button>
@@ -158,7 +132,9 @@
           <h3 id="cakeModalTitle" class="cake-modal-title"></h3>
         </div>
         <div id="cakeModalOptions" class="modal-options-list"></div>
-        <div id="cakeOptionResult" class="option-result-box"></div>
+        <button type="button" id="modalGoRatingBtn" class="primary-btn gold-theme" style="margin-top: 16px;">
+          前往評分 ✨
+        </button>
       </div>
     </div>
 
@@ -168,8 +144,7 @@
         <button type="button" id="closeRatingModal" class="modal-close-btn" aria-label="關閉">✕</button>
 
         <div id="ratingFormView">
-          <h3 id="ratingModalTitle" class="rating-modal-title">感謝體驗！請為我們的數位多寶閣評分</h3>
-          <p class="rating-modal-sub">您的建議將幫助我們優化舊振南數位收禮體驗</p>
+          <h3 id="ratingModalTitle" class="rating-modal-title">感謝體驗！請為我們評分</h3>
 
           <div class="rating-group">
             <div class="rating-label-row">
@@ -213,13 +188,11 @@
             </div>
           </div>
 
-          <label for="feedbackInput" class="feedback-label">
-            意見回饋（選填，有任何想法或發現 Bug 都可以跟我們說）
-          </label>
+          <label for="feedbackInput" class="feedback-label">意見回饋（選填）</label>
           <textarea
             id="feedbackInput"
             class="feedback-textarea"
-            placeholder="請輸入您的建議或遇到的操作問題..."
+            placeholder="請輸入您的建議..."
           ></textarea>
 
           <button type="button" id="submitRatingBtn" class="primary-btn">送出評分</button>
@@ -227,10 +200,9 @@
 
         <div id="ratingThanksView" class="rating-thanks-view">
           <div class="thanks-icon">🏮</div>
-          <h3 class="thanks-title">謝謝您的寶貴回饋！資料已成功紀錄</h3>
-          <p class="thanks-desc">歡迎切換不同身分視角，體驗送禮者的數位多寶閣送禮流程。</p>
-          <a href="index.html" class="primary-btn" style="display: block; text-decoration: none;">
-            回到首頁重新體驗
+          <h3 class="thanks-title">謝謝您的回饋！資料已紀錄</h3>
+          <a href="index.html" class="primary-btn" style="display: block; text-decoration: none; margin-top: 14px;">
+            回到首頁
           </a>
         </div>
       </div>
