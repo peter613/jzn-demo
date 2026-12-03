@@ -5,7 +5,6 @@
    - 收禮者：24hr 贈送卡 ➔ LINE 綁定 ➔ 三選一輪播 ➔ 上滑入櫃 ➔ 領取分享 ➔ 評分
    ========================================================= */
 
-// ★ 請在此貼上您部署好的 Google Apps Script 網頁應用程式網址
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzG3yYR_W2mWqiGgqs0PEdbkAg6Eb2KKaggaM9OiZl-wEjUeVsNOSOotYHgREjTu4PA/exec";
 
 (function () {
