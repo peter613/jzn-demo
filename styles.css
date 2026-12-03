@@ -1881,15 +1881,55 @@ body {
   transform: translateY(-1px);
 }
 
-/* === 最低修改補丁：壓縮多寶閣高度讓手機一屏看見糕餅 === */
+/* === 精準修正補丁：不跑版高度調整 ＋ 去除隨心禮框框改純黑字 === */
+
+/* 1. 入櫃前：木櫃適度縮放（185%）讓下方糕餅露出來，且中央格位同步對齊 */
 .member-strip { display: none !important; }
-.cabinet-viewport { max-height: 270px !important; }
-.cabinet-stage { width: 155% !important; margin-top: -5% !important; }
-.combo-gift-img { width: 110px !important; height: 110px !important; }
+.cabinet-viewport {
+  max-height: 280px !important;
+  transition: max-height 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.cabinet-stage {
+  width: 185% !important;
+  margin-top: -8% !important;
+  margin-bottom: -5% !important;
+  transition: width 0.45s ease, margin 0.45s ease !important;
+}
+
+/* 1-1. 入櫃後（加上 .expanded）：木櫃自動展開變大，直接填滿下方空白 */
+.cabinet-viewport.expanded {
+  max-height: 440px !important;
+}
+.cabinet-viewport.expanded .cabinet-stage {
+  width: 226% !important;
+  margin-top: -10% !important;
+  margin-bottom: -5% !important;
+}
+
+.combo-gift-img { width: 112px !important; height: 112px !important; }
 .blind-box-card { padding: 8px 12px !important; gap: 4px !important; }
 .swipe-tray { margin-top: 8px !important; padding: 10px !important; }
 
-/* === 最低修改補丁：選項改純黑字、去框線箭頭 === */
+/* 2. 去掉櫥櫃中央「經典隨心禮」的紅色小框框與發光邊框，改成無框純黑字 */
+.slot-tap-badge {
+  background: transparent !important;
+  color: #000000 !important;
+  box-shadow: none !important;
+  border: none !important;
+  font-size: 11px !important;
+  bottom: -14px !important;
+}
+.cabinet-slot.clickable-glow .cabinet-slot-img {
+  animation: none !important;
+  filter: none !important;
+}
+
+/* 3. 點開彈窗後，「【已選購・準備贈送】」與三個選項全部改純黑字、無按鈕框線 */
+.cake-modal-tag {
+  background: transparent !important;
+  color: #000000 !important;
+  padding: 0 !important;
+}
 .modal-option-btn {
   border: none !important;
   background: transparent !important;

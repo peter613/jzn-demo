@@ -544,6 +544,7 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzp9n1PQulyo2
 
     setTimeout(() => {
       swipeTray.style.display = "none";
+      document.querySelector(".cabinet-viewport")?.classList.add("expanded");
       completeBar.classList.add("show");
       slotBtn.classList.add("clickable-glow");
     }, 360);
