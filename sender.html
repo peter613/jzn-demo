@@ -40,11 +40,11 @@
       </div>
     </section>
 
-    <!-- Step 2：預覽「經典隨心禮」三款漢餅（可進官網看實品，無需挑選） -->
+    <!-- Step 2：四選一送禮輪播（3 款單品 ＋ 經典隨心禮） -->
     <section id="step2" class="stage-section">
       <div class="step-prompt-box">
         <p id="step2Prompt" class="step-prompt-text">
-          👈 預覽禮盒品項・收禮好友可自選 1 款 👉
+          👈 左右滑動挑選送禮款式 👉
         </p>
       </div>
 
@@ -59,19 +59,19 @@
       <div id="carouselDots" class="carousel-dots"></div>
 
       <button type="button" id="step2ActionBtn" class="primary-btn">
-        前往放入多寶閣 ➔
+        就決定選這個！
       </button>
     </section>
 
-    <!-- Step 3：經典隨心禮（三選一）上滑入櫃 ＋ 點擊查看履約方式 -->
+    <!-- Step 3：選定品項上滑入櫃 ＋ 點擊履約分流 -->
     <section id="stepCabinet" class="stage-section">
       <div class="cabinet-section-top">
         <div class="cabinet-viewport">
           <div class="cabinet-stage">
             <img src="image/box.jpg" alt="舊振南數位多寶閣木櫃" class="cabinet-img" />
 
-            <button type="button" id="cabinetSlot0" class="cabinet-slot slot-0 is-combo" data-slot-index="0" aria-label="點擊查看經典隨心禮">
-              <img id="cabinetSlotImg0" src="image/three_in_one.jpg" alt="經典隨心禮（三選一）" class="cabinet-slot-img" />
+            <button type="button" id="cabinetSlot0" class="cabinet-slot slot-0" data-slot-index="0" aria-label="點擊查看已選禮盒">
+              <img id="cabinetSlotImg0" src="" alt="" class="cabinet-slot-img" />
               <span id="cabinetSlotBadge0" class="slot-tap-badge">點擊查看</span>
             </button>
           </div>
@@ -80,19 +80,7 @@
 
       <!-- 下半部：極簡上滑托盤（底座固定，僅圖片跟隨手指上滑） -->
       <div id="swipeTray" class="swipe-tray">
-        <div id="comboGiftSwipeItem" class="blind-box-card">
-          <div class="tray-cake-label">經典隨心禮（三選一）</div>
-
-          <img
-            id="trayComboImg"
-            src="image/three_in_one.jpg"
-            alt="經典隨心禮（三選一）"
-            class="combo-gift-img swipe-follow-img"
-            draggable="false"
-          />
-
-          <span class="swipe-up-cue">⬆️ 按住糕餅向上滑入櫥櫃</span>
-        </div>
+        <div id="trayCakesRow" class="tray-cakes-row"></div>
       </div>
 
       <!-- 入櫃完成後顯示之極簡提示與評分按鈕 -->
@@ -127,7 +115,19 @@
           <h3 id="cakeModalTitle" class="cake-modal-title"></h3>
         </div>
         <div id="cakeModalOptions" class="modal-options-list"></div>
-        <button type="button" id="modalGoRatingBtn" class="primary-btn gold-theme" style="margin-top: 16px;">
+        <div id="cakeOptionResult" class="option-result-box"></div>
+
+        <!-- 撰寫數位心意小卡視圖（送禮者專用） -->
+        <div id="greetingCardView" class="greeting-card-view">
+          <div id="greetingGiftBadge" class="greeting-gift-badge"></div>
+          <textarea id="greetingMessageInput" class="greeting-textarea">一點心意，祝你順心平安！</textarea>
+          <button type="button" id="sendGreetingCardBtn" class="primary-btn">
+            模擬轉傳贈送卡給好友
+          </button>
+          <div id="greetingSentBox" class="greeting-sent-box"></div>
+        </div>
+
+        <button type="button" id="modalGoRatingBtn" class="primary-btn gold-theme" style="margin-top: 16px; display: none;">
           體驗結束，前往評分 ✨
         </button>
       </div>

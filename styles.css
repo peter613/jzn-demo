@@ -1434,15 +1434,105 @@ body {
   margin-top: 12px;
 }
 
-/* 純黑字條列（無按鈕邊框與箭頭） */
-.modal-info-item {
+/* 純黑字可點擊選項（無厚重按鈕框線，保留微幅可點擊提示） */
+.modal-black-option {
   width: 100%;
   text-align: left;
-  padding: 6px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 6px;
+  border: none;
+  border-bottom: 1px dashed rgba(107, 66, 38, 0.18);
+  background: transparent;
   color: #111111;
-  font-size: 15px;
+  font-family: inherit;
+  font-size: 14.5px;
   font-weight: 700;
+  line-height: 1.45;
+  cursor: pointer;
+  transition: color 0.18s ease, transform 0.15s ease;
+}
+
+.modal-black-option:last-child {
+  border-bottom: none;
+}
+
+.modal-black-option:hover,
+.modal-black-option:active {
+  color: var(--jzn-red);
+  transform: translateX(2px);
+}
+
+.modal-black-option.selected {
+  color: var(--jzn-red);
+}
+
+.modal-black-cue {
+  font-size: 15px;
+  color: var(--jzn-muted);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* 數位心意小卡編輯視圖 */
+.greeting-card-view {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.greeting-card-view.show {
+  display: flex;
+  animation: fadeSlideUp 0.24s ease;
+}
+
+.greeting-gift-badge {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--jzn-walnut);
+  text-align: center;
+  padding: 6px 10px;
+  background: rgba(200, 155, 60, 0.14);
+  border-radius: 10px;
+}
+
+.greeting-textarea {
+  width: 100%;
+  min-height: 86px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(107, 66, 38, 0.26);
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #111111;
+  background: #FFFFFF;
+  resize: vertical;
   line-height: 1.5;
+}
+
+.greeting-textarea:focus {
+  outline: none;
+  border-color: var(--jzn-gold);
+}
+
+.greeting-sent-box {
+  display: none;
+  padding: 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #FFF9EB 0%, #FCEFD3 100%);
+  border: 1.5px solid var(--jzn-gold);
+  color: #111111;
+  font-size: 13.5px;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.greeting-sent-box.show {
+  display: block;
+  animation: fadeSlideUp 0.25s ease;
 }
 
 .option-result-box {
