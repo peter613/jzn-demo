@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>我是送禮者・舊振南數位多寶閣</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-role="sender">
+  <main class="app-shell">
+    <!-- 頂部品牌導覽列 -->
+    <header class="top-bar">
+      <a href="index.html" class="top-bar-brand" title="返回首頁">
+        <img src="image/logo.jpg" alt="舊振南" class="top-bar-logo" />
+        <span>舊振南・數位多寶閣</span>
+      </a>
+      <span class="role-pill">🎁 送禮者視角</span>
+    </header>
+
+    <!-- 進度指示 -->
+    <nav class="step-tracker" aria-label="體驗進度">
+      <span class="step-dot active">1. LINE 綁定</span>
+      <span class="step-dot">2. 盲盒放入多寶閣</span>
+      <span class="step-dot">3. 選擇履約方式</span>
+    </nav>
+
+    <!-- Step 1：加入會員（模擬 LINE 官方帳號綁定） -->
+    <section id="step1" class="stage-section full-bleed active">
+      <div class="line-screen-wrap">
+        <img src="image/line_addin.jpg" alt="舊振南 LINE 官方帳號" class="line-bg-img" />
+
+        <div class="line-floating-hint">
+          <div class="hint-bubble red-accent" data-line-bind>
+            <span>👆 點擊完成 LINE 會員綁定</span>
+          </div>
+        </div>
+
+        <button type="button" class="line-hotspot" data-line-bind aria-label="點擊完成 LINE 會員綁定"></button>
+        <button type="button" class="line-hotspot-top" data-line-bind aria-label="點擊聊天完成綁定"></button>
+      </div>
+    </section>
+
+    <!-- Step 2：經典隨心盲盒上滑入櫃 ＋ 點擊選擇履約 -->
+    <section id="stepCabinet" class="stage-section">
+      <div class="member-strip">
+        <img src="image/line_member.jpg" alt="LINE 會員狀態" class="member-strip-thumb" />
+        <div class="member-strip-text">
+          <span>已綁定舊振南 LINE 會員</span>・經典漢餅隨心盲盒已備妥 ✨
+        </div>
+      </div>
+
+      <div class="cabinet-section-top">
+        <div class="cabinet-viewport">
+          <div class="cabinet-stage">
+            <img src="image/box.jpg" alt="舊振南數位多寶閣木櫃" class="cabinet-img" />
+
+            <!-- 多寶閣中央大格（置入三款扇形重疊隨心盲盒） -->
+            <button type="button" id="cabinetSlot0" class="cabinet-slot slot-0 is-blind-box" data-slot-index="0" aria-label="點擊查看經典隨心盲盒">
+              <div id="cabinetFanWrap" class="cabinet-fan-wrap">
+                <img src="image/pineapple.jpg" alt="鳳梨酥" class="cabinet-fan-cake left" />
+                <img src="image/green_bean.jpg" alt="綠豆椪" class="cabinet-fan-cake center" />
+                <img src="image/sun.jpg" alt="太陽餅" class="cabinet-fan-cake right" />
+              </div>
+              <span id="cabinetSlotBadge0" class="slot-tap-badge">點擊查看</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 下半部：扇形重疊「經典隨心盲盒」圖層組 ＋ 上滑入櫃 -->
+      <div id="swipeTray" class="swipe-tray">
+        <div class="hint-bubble">
+          <span class="animated-hand-up">⬆️</span>
+          <span>手指按住盲盒向上滑動，將心意放入多寶閣</span>
+        </div>
+
+        <div id="blindBoxSwipeItem" class="blind-box-card">
+          <div class="blind-box-slogan">
+            長輩最愛・三款經典一次備齊，免猜口味零失誤
+          </div>
+
+          <div id="trayFanGroup" class="blind-box-fan" aria-label="經典隨心盲盒：鳳梨酥、綠豆椪、太陽餅">
+            <img src="image/pineapple.jpg" alt="鳳梨酥" class="fan-cake left" />
+            <img src="image/green_bean.jpg" alt="綠豆椪" class="fan-cake center" />
+            <img src="image/sun.jpg" alt="太陽餅" class="fan-cake right" />
+          </div>
+
+          <p class="blind-box-subcopy">
+            已選好經典漢餅隨心盲盒，將由收禮者自由挑選喜愛口味
+          </p>
+
+          <button type="button" id="pushBlindBoxBtn" class="push-cabinet-btn">
+            推入櫥櫃 ⬆️
+          </button>
+          <span class="placed-status-tag">已入櫃 ✓</span>
+        </div>
+      </div>
+
+      <!-- 入櫃完成後顯示之引導與完成按鈕 -->
+      <div id="cabinetCompleteBar" class="cabinet-complete-bar">
+        <div id="cabinetCompleteHint" class="hint-bubble red-accent"></div>
+        <div id="fulfillmentSummary" class="fulfillment-summary"></div>
+        <button type="button" id="finishExperienceBtn" class="primary-btn gold-theme" style="display: none;">
+          完成送禮體驗，前往評分 ✨
+        </button>
+      </div>
+    </section>
+
+    <!-- LINE 會員歡迎狀態橫幅彈窗 (line_member.jpg) -->
+    <div id="memberWelcomeOverlay" class="member-welcome-overlay">
+      <div class="member-welcome-card">
+        <img src="image/line_member.jpg" alt="舊振南 LINE 會員歡迎畫面" class="member-welcome-banner" />
+        <div class="member-welcome-body">
+          <h4>✨ 歡迎回到舊振南 LINE 生活圈</h4>
+          <p>已自動同步會員資料，經典漢餅隨心盲盒準備就緒！</p>
+          <button type="button" id="continueFromMemberBtn" class="primary-btn" style="margin-top: 12px; padding: 10px 14px; font-size: 14px;">
+            前往放入多寶閣 ➔
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 櫥櫃內盲盒互動卡片彈窗 -->
+    <div id="cakeActionModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cakeModalTitle">
+      <div class="modal-card">
+        <button type="button" id="closeCakeModal" class="modal-close-btn" aria-label="關閉">✕</button>
+        <div class="cake-modal-header">
+          <div id="cakeModalVisual"></div>
+          <span id="cakeModalTag" class="cake-modal-tag"></span>
+          <h3 id="cakeModalTitle" class="cake-modal-title"></h3>
+        </div>
+        <div id="cakeModalOptions" class="modal-options-list"></div>
+        <div id="cakeOptionResult" class="option-result-box"></div>
+      </div>
+    </div>
+
+    <!-- 共用體驗結束評分彈窗 -->
+    <div id="ratingModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ratingModalTitle">
+      <div class="modal-card">
+        <button type="button" id="closeRatingModal" class="modal-close-btn" aria-label="關閉">✕</button>
+
+        <div id="ratingFormView">
+          <h3 id="ratingModalTitle" class="rating-modal-title">感謝體驗！請為我們的數位多寶閣評分</h3>
+          <p class="rating-modal-sub">您的建議將幫助我們優化舊振南數位送禮體驗</p>
+
+          <div class="rating-group">
+            <div class="rating-label-row">
+              <span class="rating-label">1. 體驗流暢度</span>
+              <span id="scoreBadge_fluency" class="rating-value-badge">尚未評分</span>
+            </div>
+            <div class="stars-row" data-metric="fluency">
+              <button type="button" class="star-btn" data-val="1">★</button>
+              <button type="button" class="star-btn" data-val="2">★</button>
+              <button type="button" class="star-btn" data-val="3">★</button>
+              <button type="button" class="star-btn" data-val="4">★</button>
+              <button type="button" class="star-btn" data-val="5">★</button>
+            </div>
+          </div>
+
+          <div class="rating-group">
+            <div class="rating-label-row">
+              <span class="rating-label">2. 數位糕餅與櫥櫃設計感</span>
+              <span id="scoreBadge_design" class="rating-value-badge">尚未評分</span>
+            </div>
+            <div class="stars-row" data-metric="design">
+              <button type="button" class="star-btn" data-val="1">★</button>
+              <button type="button" class="star-btn" data-val="2">★</button>
+              <button type="button" class="star-btn" data-val="3">★</button>
+              <button type="button" class="star-btn" data-val="4">★</button>
+              <button type="button" class="star-btn" data-val="5">★</button>
+            </div>
+          </div>
+
+          <div class="rating-group">
+            <div class="rating-label-row">
+              <span class="rating-label">3. 整體滿意度</span>
+              <span id="scoreBadge_overall" class="rating-value-badge">尚未評分</span>
+            </div>
+            <div class="stars-row" data-metric="overall">
+              <button type="button" class="star-btn" data-val="1">★</button>
+              <button type="button" class="star-btn" data-val="2">★</button>
+              <button type="button" class="star-btn" data-val="3">★</button>
+              <button type="button" class="star-btn" data-val="4">★</button>
+              <button type="button" class="star-btn" data-val="5">★</button>
+            </div>
+          </div>
+
+          <label for="feedbackInput" class="feedback-label">
+            意見回饋（選填，有任何想法或發現 Bug 都可以跟我們說）
+          </label>
+          <textarea
+            id="feedbackInput"
+            class="feedback-textarea"
+            placeholder="請輸入您的建議或遇到的操作問題..."
+          ></textarea>
+
+          <button type="button" id="submitRatingBtn" class="primary-btn">送出評分</button>
+        </div>
+
+        <div id="ratingThanksView" class="rating-thanks-view">
+          <div class="thanks-icon">🏮</div>
+          <h3 class="thanks-title">謝謝您的寶貴回饋！資料已成功紀錄</h3>
+          <p class="thanks-desc">歡迎切換不同身分視角，體驗收禮者的數位多寶閣開箱流程。</p>
+          <a href="index.html" class="primary-btn" style="display: block; text-decoration: none;">
+            回到首頁重新體驗
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1806 @@
+/* =========================================================
+   舊振南行銷策略競賽・數位多寶閣互動原型體驗
+   共用樣式表 (styles.css)
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap");
+
+:root {
+  --jzn-red: #A61C1C;
+  --jzn-red-dark: #841414;
+  --jzn-walnut: #6B4226;
+  --jzn-walnut-light: #8C5A38;
+  --jzn-gold: #C89B3C;
+  --jzn-gold-soft: #F3E5C2;
+  --jzn-cream: #FAF6F0;
+  --jzn-outer-bg: #F7F3EB;
+  --jzn-ink: #3B2618;
+  --jzn-muted: #7C6656;
+  --jzn-border: rgba(107, 66, 38, 0.16);
+  --shadow-soft: 0 8px 24px rgba(107, 66, 38, 0.12);
+  --shadow-card: 0 10px 28px rgba(107, 66, 38, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--jzn-outer-bg);
+  color: var(--jzn-ink);
+  font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.5;
+  overscroll-behavior-y: contain;
+}
+
+/* 桌面瀏覽時於兩側呈現柔和暖米色背景與立體手機視窗 */
+.app-shell {
+  max-width: 414px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background-color: var(--jzn-cream);
+  position: relative;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 42px rgba(107, 66, 38, 0.16);
+}
+
+@media (min-width: 450px) {
+  body {
+    background-image: radial-gradient(circle at 20% 20%, rgba(200, 155, 60, 0.09), transparent 45%),
+      radial-gradient(circle at 80% 80%, rgba(166, 28, 28, 0.06), transparent 45%);
+  }
+  .app-shell {
+    border-left: 1px solid rgba(107, 66, 38, 0.1);
+    border-right: 1px solid rgba(107, 66, 38, 0.1);
+  }
+}
+
+/* 統一白底圖片融合處理 */
+.blend-multiply {
+  mix-blend-mode: multiply;
+}
+
+/* 頂部品牌導覽列 */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: linear-gradient(180deg, #FFFDF9 0%, #FAF6F0 100%);
+  border-bottom: 1px solid var(--jzn-border);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.top-bar-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--jzn-walnut);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+
+.top-bar-logo {
+  width: 24px;
+  height: 32px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.role-pill {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: rgba(166, 28, 28, 0.1);
+  color: var(--jzn-red);
+  border: 1px solid rgba(166, 28, 28, 0.25);
+}
+
+.role-pill.receiver {
+  background-color: rgba(200, 155, 60, 0.16);
+  color: var(--jzn-walnut);
+  border-color: rgba(200, 155, 60, 0.45);
+}
+
+/* 步驟進度條 */
+.step-tracker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 16px 8px;
+  background: rgba(255, 253, 249, 0.75);
+  border-bottom: 1px dashed rgba(107, 66, 38, 0.12);
+}
+
+.step-dot {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--jzn-muted);
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(107, 66, 38, 0.06);
+  transition: all 0.3s ease;
+}
+
+.step-dot.active {
+  background: var(--jzn-red);
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(166, 28, 28, 0.25);
+}
+
+.step-dot.done {
+  background: rgba(200, 155, 60, 0.22);
+  color: var(--jzn-walnut);
+}
+
+/* 通用頁面區塊 */
+.stage-section {
+  flex: 1;
+  display: none;
+  flex-direction: column;
+  padding: 16px;
+  animation: fadeSlideUp 0.4s ease forwards;
+}
+
+.stage-section.active {
+  display: flex;
+}
+
+.stage-section.full-bleed {
+  padding: 0;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   首頁 (index.html) 兩幕式切換
+   ========================================================= */
+.home-scene {
+  position: relative;
+  flex: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 28px 22px;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(200, 155, 60, 0.14), transparent 55%),
+    linear-gradient(180deg, #FDFBF7 0%, #FAF6F0 65%, #F3EAD9 100%);
+}
+
+.home-frame-border {
+  position: absolute;
+  inset: 14px;
+  border: 1.5px solid rgba(200, 155, 60, 0.38);
+  border-radius: 18px;
+  pointer-events: none;
+}
+
+.home-frame-border::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(166, 28, 28, 0.15);
+  border-radius: 13px;
+}
+
+.act-screen {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: opacity 0.48s ease, transform 0.48s ease;
+}
+
+.act-welcome {
+  cursor: pointer;
+  min-height: 82vh;
+  justify-content: space-between;
+  padding: 36px 8px 28px;
+  user-select: none;
+}
+
+.act-welcome.fading-out {
+  opacity: 0;
+  transform: scale(0.97);
+  pointer-events: none;
+}
+
+.act-hidden {
+  display: none !important;
+}
+
+.welcome-badge {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 155, 60, 0.55);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--jzn-walnut);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.welcome-logo-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.welcome-logo {
+  width: 170px;
+  max-width: 52%;
+  height: auto;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 8px 18px rgba(107, 66, 38, 0.12));
+  animation: gentleFloat 3.6s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.welcome-title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--jzn-walnut);
+  letter-spacing: 0.06em;
+  line-height: 1.45;
+}
+
+.welcome-subtitle {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--jzn-muted);
+  letter-spacing: 0.08em;
+}
+
+.tap-prompt {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--jzn-red);
+  letter-spacing: 0.06em;
+  animation: breathFade 1.9s ease-in-out infinite;
+}
+
+@keyframes breathFade {
+  0%, 100% {
+    opacity: 0.45;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+/* 第二幕：角色選擇 */
+.act-roles {
+  opacity: 0;
+  transform: translateY(14px);
+  padding: 20px 0;
+  gap: 22px;
+}
+
+.act-roles.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.roles-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.roles-mini-logo {
+  width: 62px;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+
+.roles-guide {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--jzn-walnut);
+  letter-spacing: 0.04em;
+}
+
+.roles-subguide {
+  margin: 0;
+  font-size: 13px;
+  color: var(--jzn-muted);
+}
+
+.role-grid {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.role-card {
+  width: 47.5%;
+  background: linear-gradient(165deg, #FFFFFF 0%, #FBF5EA 100%);
+  border: 1.5px solid rgba(200, 155, 60, 0.55);
+  border-radius: 20px;
+  padding: 22px 12px 20px;
+  text-decoration: none;
+  color: var(--jzn-ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  box-shadow: 0 12px 24px rgba(107, 66, 38, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.role-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--jzn-red), var(--jzn-gold));
+}
+
+.role-card.receiver-card::before {
+  background: linear-gradient(90deg, var(--jzn-gold), var(--jzn-walnut));
+}
+
+.role-card:hover,
+.role-card:active {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 30px rgba(166, 28, 28, 0.18);
+  border-color: var(--jzn-red);
+}
+
+.role-icon-circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(166, 28, 28, 0.08);
+  border: 1px solid rgba(166, 28, 28, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
+
+.receiver-card .role-icon-circle {
+  background: rgba(200, 155, 60, 0.14);
+  border-color: rgba(200, 155, 60, 0.4);
+}
+
+.role-card-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--jzn-red);
+}
+
+.receiver-card .role-card-title {
+  color: var(--jzn-walnut);
+}
+
+.role-card-sub {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--jzn-muted);
+  line-height: 1.45;
+}
+
+.role-card-cta {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--jzn-red);
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.receiver-card .role-card-cta {
+  background: var(--jzn-walnut);
+}
+
+/* =========================================================
+   動態操作引導氣泡 (Onboarding Hints)
+   ========================================================= */
+.hint-bubble {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #FFF8E7 0%, #FFEFC7 100%);
+  border: 1.5px solid var(--jzn-gold);
+  color: var(--jzn-walnut);
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(200, 155, 60, 0.28);
+  animation: pulseHint 2s ease-in-out infinite;
+  text-align: center;
+  max-width: 100%;
+}
+
+.hint-bubble.red-accent {
+  background: linear-gradient(135deg, #A61C1C 0%, #8A1515 100%);
+  border-color: #E7BF68;
+  color: #FFFDF8;
+  box-shadow: 0 6px 18px rgba(166, 28, 28, 0.34);
+}
+
+@keyframes pulseHint {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 4px 14px rgba(200, 155, 60, 0.25);
+  }
+  50% {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 6px 22px rgba(200, 155, 60, 0.45);
+  }
+}
+
+.animated-hand-up {
+  display: inline-block;
+  animation: swipeUpHand 1.4s ease-in-out infinite;
+}
+
+@keyframes swipeUpHand {
+  0%, 100% { transform: translateY(3px); }
+  50% { transform: translateY(-5px); }
+}
+
+.animated-hand-down {
+  display: inline-block;
+  animation: pointDownHand 1.3s ease-in-out infinite;
+}
+
+@keyframes pointDownHand {
+  0%, 100% { transform: translateY(-2px); }
+  50% { transform: translateY(4px); }
+}
+
+/* =========================================================
+   Step 1: LINE 綁定 & 收禮者贈送卡
+   ========================================================= */
+.line-screen-wrap {
+  position: relative;
+  width: 100%;
+  background: #fff;
+}
+
+.line-bg-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.line-hotspot {
+  position: absolute;
+  left: 4.5%;
+  top: 84.7%;
+  width: 91%;
+  height: 11.3%;
+  border-radius: 12px;
+  border: 2.5px solid var(--jzn-gold);
+  background:#fff;
+  cursor: pointer;
+  z-index: 10;
+  animation: hotspotPulse 1.6s ease-in-out infinite;
+}
+
+.line-hotspot-top {
+  position: absolute;
+  left: 4.2%;
+  top: 30.8%;
+  width: 24.5%;
+  height: 7.4%;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  z-index: 10;
+}
+
+@keyframes hotspotPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(200, 155, 60, 0.72), 0 0 0 0 rgba(166, 28, 28, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(200, 155, 60, 0), 0 0 0 20px rgba(166, 28, 28, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(200, 155, 60, 0), 0 0 0 0 rgba(166, 28, 28, 0);
+  }
+}
+
+.line-floating-hint {
+  position: absolute;
+  left: 50%;
+  top: 76.2%;
+  transform: translateX(-50%);
+  z-index: 12;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.line-floating-hint .hint-bubble {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.line-floating-hint::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  transform: translateX(-50%);
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 8px solid var(--jzn-red);
+}
+
+/* 會員歡迎狀態橫幅 (line_member.jpg) */
+.member-welcome-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(59, 38, 24, 0.56);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 90;
+  backdrop-filter: blur(3px);
+}
+
+.member-welcome-overlay.show {
+  display: flex;
+  animation: fadeSlideUp 0.25s ease;
+}
+
+.member-welcome-card {
+  width: 100%;
+  max-width: 340px;
+  background: var(--jzn-cream);
+  border-radius: 20px;
+  border: 2px solid var(--jzn-gold);
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+  text-align: center;
+}
+
+.member-welcome-banner {
+  width: 100%;
+  max-height: 230px;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.member-welcome-body {
+  padding: 14px 16px 16px;
+}
+
+.member-welcome-body h4 {
+  margin: 0 0 4px;
+  color: var(--jzn-red);
+  font-size: 16px;
+}
+
+.member-welcome-body p {
+  margin: 0;
+  color: var(--jzn-walnut);
+  font-size: 13px;
+}
+
+.member-strip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  background: linear-gradient(90deg, rgba(166, 28, 28, 0.08), rgba(200, 155, 60, 0.12));
+  border: 1px solid rgba(200, 155, 60, 0.35);
+  border-radius: 12px;
+}
+
+.member-strip-thumb {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  object-fit: cover;
+  object-position: top center;
+  border: 1px solid var(--jzn-gold);
+}
+
+.member-strip-text {
+  font-size: 12px;
+  color: var(--jzn-walnut);
+  font-weight: 600;
+}
+
+.member-strip-text span {
+  color: var(--jzn-red);
+  font-weight: 800;
+}
+
+/* 收禮者專屬：24小時限時贈送卡開場 */
+.gift-card-stage {
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 78vh;
+  gap: 18px;
+}
+
+.gift-card-box {
+  width: 100%;
+  background: linear-gradient(155deg, #FFFDF9 0%, #FAF0DF 100%);
+  border: 2px solid var(--jzn-gold);
+  border-radius: 22px;
+  padding: 26px 20px 24px;
+  text-align: center;
+  box-shadow: 0 16px 36px rgba(107, 66, 38, 0.16);
+  position: relative;
+  overflow: hidden;
+}
+
+.gift-card-ribbon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--jzn-red),
+    var(--jzn-red) 12px,
+    var(--jzn-gold) 12px,
+    var(--jzn-gold) 24px
+  );
+}
+
+.gift-card-logo {
+  width: 68px;
+  margin: 6px auto 10px;
+  display: block;
+  mix-blend-mode: multiply;
+}
+
+.gift-card-badge {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--jzn-red);
+  background: rgba(166, 28, 28, 0.1);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.gift-card-title {
+  margin: 0 0 8px;
+  font-size: 19px;
+  font-weight: 900;
+  color: var(--jzn-walnut);
+  line-height: 1.4;
+}
+
+.gift-card-desc {
+  margin: 0 0 16px;
+  font-size: 13.5px;
+  color: var(--jzn-muted);
+}
+
+.countdown-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--jzn-walnut);
+  color: #FFF7E4;
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 18px;
+  letter-spacing: 0.05em;
+}
+
+.countdown-time {
+  font-variant-numeric: tabular-nums;
+  color: #FFD97D;
+  font-size: 15px;
+}
+
+/* =========================================================
+   Step 2: 糕餅左右滑動輪播三選二
+   ========================================================= */
+.step-prompt-box {
+  background: #FFFDF9;
+  border: 1px solid var(--jzn-border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  text-align: center;
+  margin-bottom: 10px;
+  box-shadow: 0 4px 12px rgba(107, 66, 38, 0.06);
+}
+
+.step-prompt-text {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--jzn-ink);
+}
+
+.step-prompt-count {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--jzn-red);
+}
+
+.selected-pills {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+  min-height: 26px;
+}
+
+.selected-pill {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--jzn-red);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.selected-pill.empty {
+  background: rgba(107, 66, 38, 0.08);
+  color: var(--jzn-muted);
+  border: 1px dashed rgba(107, 66, 38, 0.25);
+}
+
+.carousel-hint-row {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.carousel-shell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 4px 0 12px;
+}
+
+.carousel-viewport {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 22px;
+  touch-action: pan-y;
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cake-slide {
+  min-width: 100%;
+  padding: 4px 6px;
+}
+
+.cake-card {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FDF8EE 100%);
+  border: 1.5px solid rgba(200, 155, 60, 0.45);
+  border-radius: 20px;
+  padding: 18px 18px 20px;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  position: relative;
+}
+
+.cake-card.is-picked {
+  border-color: var(--jzn-red);
+  box-shadow: 0 10px 26px rgba(166, 28, 28, 0.16);
+}
+
+.cake-picked-ribbon {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--jzn-red);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  display: none;
+}
+
+.cake-card.is-picked .cake-picked-ribbon {
+  display: inline-block;
+}
+
+.cake-img-box {
+  width: 190px;
+  height: 190px;
+  margin: 4px auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, rgba(200, 155, 60, 0.12) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.cake-img {
+  width: 175px;
+  height: 175px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition: transform 0.3s ease;
+}
+
+.cake-name {
+  margin: 0 0 8px;
+  font-size: 21px;
+  font-weight: 900;
+  color: var(--jzn-walnut);
+  letter-spacing: 0.06em;
+}
+
+.cake-slogan {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(166, 28, 28, 0.08);
+  border: 1px solid rgba(166, 28, 28, 0.18);
+  color: var(--jzn-red);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.cake-desc {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--jzn-muted);
+}
+
+.carousel-arrow {
+  position: absolute;
+  top: 46%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(107, 66, 38, 0.25);
+  background: rgba(255, 253, 249, 0.94);
+  color: var(--jzn-walnut);
+  font-size: 18px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 8;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.carousel-arrow.prev { left: 2px; }
+.carousel-arrow.next { right: 2px; }
+.carousel-arrow:active { transform: translateY(-50%) scale(0.92); }
+
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.carousel-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(107, 66, 38, 0.22);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.carousel-dot.active {
+  width: 24px;
+  border-radius: 999px;
+  background: var(--jzn-red);
+}
+
+/* 主要按鈕樣式 */
+.primary-btn {
+  width: 100%;
+  border: none;
+  border-radius: 14px;
+  padding: 14px 18px;
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: linear-gradient(135deg, var(--jzn-red) 0%, #8C1515 100%);
+  box-shadow: 0 8px 20px rgba(166, 28, 28, 0.28);
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.25s ease;
+}
+
+.primary-btn:active {
+  transform: scale(0.98);
+}
+
+.primary-btn.gold-theme {
+  background: linear-gradient(135deg, var(--jzn-gold) 0%, #A97B22 100%);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(200, 155, 60, 0.34);
+}
+
+.primary-btn.walnut-theme {
+  background: linear-gradient(135deg, var(--jzn-walnut) 0%, #52311A 100%);
+  box-shadow: 0 8px 20px rgba(107, 66, 38, 0.28);
+}
+
+.secondary-btn {
+  width: 100%;
+  border: 1.5px solid var(--jzn-walnut);
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--jzn-walnut);
+  background: #FFFDF9;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.secondary-btn:hover {
+  background: rgba(200, 155, 60, 0.14);
+}
+
+/* =========================================================
+   Step 3: 多寶閣櫥櫃與上滑入櫃互動
+   ========================================================= */
+.cabinet-section-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.cabinet-viewport {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  border-radius: 18px;
+  background: radial-gradient(circle at 50% 45%, #FFFDF8 0%, #F4ECE0 100%);
+  border: 1px solid rgba(107, 66, 38, 0.14);
+  box-shadow: inset 0 0 22px rgba(107, 66, 38, 0.06);
+}
+
+/* 讓 box.jpg 內的木櫃占滿 414px 視窗寬度，並精準對齊百分比格位 */
+.cabinet-stage {
+  position: relative;
+  width: 226%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: -9%;
+  margin-bottom: -4%;
+}
+
+.cabinet-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  mix-blend-mode: multiply;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* 多寶閣木格內的糕餅定位 */
+.cabinet-slot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  display: flex;
+  opacity: 0;
+  pointer-events: none;
+  flex-direction: column;
+  align-items: center;
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+
+.cabinet-slot.placed {
+  opacity: 1;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* 格位 0：中央八角形主展示格 */
+.cabinet-slot.slot-0 {
+  left: 50.3%;
+  top: 44.0%;
+  width: 9.2%;
+}
+
+/* 格位 1：左上方高格 */
+.cabinet-slot.slot-1 {
+  left: 37.6%;
+  top: 26.8%;
+  width: 7.5%;
+}
+
+.cabinet-slot-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 4px 5px rgba(59, 38, 24, 0.25));
+  transition: transform 0.22s ease;
+}
+
+.cabinet-slot:hover .cabinet-slot-img,
+.cabinet-slot:active .cabinet-slot-img {
+  transform: scale(1.08);
+}
+
+.cabinet-slot.clickable-glow .cabinet-slot-img {
+  animation: cubbyCakePulse 1.8s ease-in-out infinite;
+}
+
+.cabinet-slot.fly-animate {
+  animation: bounceInCubby 0.65s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+}
+
+@keyframes bounceInCubby {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 60%) scale(1.55);
+  }
+  65% {
+    opacity: 1;
+    transform: translate(-50%, -58%) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes cubbyCakePulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 3px 5px rgba(59, 38, 24, 0.25));
+  }
+  50% {
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 10px rgba(200, 155, 60, 0.85));
+  }
+}
+
+.slot-tap-badge {
+  position: absolute;
+  bottom: -10px;
+  background: var(--jzn-red);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+  pointer-events: none;
+}
+
+.slot-tap-badge.handled {
+  background: var(--jzn-walnut);
+}
+
+/* 飛行中的替身糕餅動畫 */
+.flying-cake-ghost {
+  position: fixed;
+  z-index: 80;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  transition: left 0.56s cubic-bezier(0.2, 0.85, 0.32, 1.08),
+              top 0.56s cubic-bezier(0.12, 0.9, 0.3, 1.12),
+              width 0.56s ease,
+              height 0.56s ease,
+              transform 0.56s ease,
+              opacity 0.56s ease;
+}
+
+/* 下半部：等待上滑放入的糕餅托盤 */
+.swipe-tray {
+  margin-top: 12px;
+  background: linear-gradient(180deg, #FFFDF9 0%, #F7EFE2 100%);
+  border: 1.5px solid rgba(200, 155, 60, 0.45);
+  border-radius: 18px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  box-shadow: var(--shadow-soft);
+  touch-action: none;
+  user-select: none;
+}
+
+.tray-cakes-row {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.tray-cake-item {
+  flex: 1;
+  max-width: 162px;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(107, 66, 38, 0.16);
+  border-radius: 16px;
+  padding: 10px 8px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  touch-action: none;
+  cursor: grab;
+  transition: transform 0.2s ease, opacity 0.25s ease, border-color 0.25s ease;
+}
+
+.tray-cake-item.active-target {
+  border-color: var(--jzn-gold);
+  box-shadow: 0 6px 16px rgba(200, 155, 60, 0.22);
+}
+
+.tray-cake-item.placed {
+  opacity: 0.4;
+  pointer-events: none;
+  border-style: dashed;
+}
+
+.tray-cake-img {
+  width: 82px;
+  height: 82px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.tray-cake-label {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--jzn-walnut);
+}
+
+.push-cabinet-btn {
+  border: 1px solid rgba(166, 28, 28, 0.35);
+  background: rgba(166, 28, 28, 0.08);
+  color: var(--jzn-red);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.push-cabinet-btn:active {
+  background: var(--jzn-red);
+  color: #fff;
+}
+
+.tray-cake-item.placed .push-cabinet-btn {
+  display: none;
+}
+
+.placed-status-tag {
+  display: none;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--jzn-walnut);
+}
+
+.tray-cake-item.placed .placed-status-tag {
+  display: inline-block;
+}
+
+/* 櫥櫃完成後互動區 */
+.cabinet-complete-bar {
+  margin-top: 12px;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.cabinet-complete-bar.show {
+  display: flex;
+  animation: fadeSlideUp 0.35s ease;
+}
+
+.fulfillment-summary {
+  width: 100%;
+  background: #FFFDF9;
+  border: 1px solid var(--jzn-border);
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--jzn-walnut);
+  text-align: center;
+  display: none;
+}
+
+.fulfillment-summary.show {
+  display: block;
+}
+
+/* =========================================================
+   彈窗 (中式糕餅履約互動卡片 & 評分回饋 Modal)
+   ========================================================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(45, 27, 16, 0.58);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+  backdrop-filter: blur(3px);
+}
+
+.modal-backdrop.open {
+  display: flex;
+  animation: fadeInBackdrop 0.2s ease;
+}
+
+@keyframes fadeInBackdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 382px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: linear-gradient(180deg, #FFFDF9 0%, #FAF4E8 100%);
+  border: 2px solid var(--jzn-gold);
+  border-radius: 22px;
+  padding: 20px 18px 20px;
+  position: relative;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.28);
+  animation: modalPop 0.26s cubic-bezier(0.22, 1.2, 0.36, 1);
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(107, 66, 38, 0.2);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--jzn-walnut);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cake-modal-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed rgba(107, 66, 38, 0.2);
+}
+
+.cake-modal-thumb {
+  width: 92px;
+  height: 92px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.cake-modal-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--jzn-red);
+  background: rgba(166, 28, 28, 0.1);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.cake-modal-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--jzn-walnut);
+  line-height: 1.4;
+}
+
+.modal-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.modal-option-btn {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(107, 66, 38, 0.2);
+  background: #fff;
+  color: var(--jzn-ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.modal-option-btn:hover,
+.modal-option-btn.selected {
+  border-color: var(--jzn-red);
+  background: rgba(166, 28, 28, 0.05);
+  color: var(--jzn-red);
+}
+
+.modal-option-arrow {
+  font-size: 15px;
+  color: var(--jzn-gold);
+}
+
+.option-result-box {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #FFF9EB 0%, #FCEFD3 100%);
+  border: 1.5px solid var(--jzn-gold);
+  font-size: 13.5px;
+  color: var(--jzn-ink);
+  display: none;
+}
+
+.option-result-box.show {
+  display: block;
+  animation: fadeSlideUp 0.25s ease;
+}
+
+.copy-link-row {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.fake-link-input {
+  flex: 1;
+  font-size: 12px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(107, 66, 38, 0.25);
+  background: #fff;
+  color: var(--jzn-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.copy-btn {
+  border: none;
+  background: var(--jzn-red);
+  color: #fff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.barcode-sim {
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: #fff;
+  border-radius: 8px;
+  border: 1px dashed var(--jzn-walnut);
+  text-align: center;
+  font-family: monospace;
+  letter-spacing: 2px;
+  font-size: 12px;
+  color: var(--jzn-walnut);
+}
+
+/* =========================================================
+   評分回饋 Modal
+   ========================================================= */
+.rating-modal-title {
+  margin: 4px 0 6px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--jzn-red);
+}
+
+.rating-modal-sub {
+  margin: 0 0 14px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--jzn-muted);
+}
+
+.rating-group {
+  background: #fff;
+  border: 1px solid rgba(107, 66, 38, 0.14);
+  border-radius: 14px;
+  padding: 11px 12px;
+  margin-bottom: 10px;
+}
+
+.rating-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.rating-label {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--jzn-walnut);
+}
+
+.rating-value-badge {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--jzn-gold);
+}
+
+.stars-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.star-btn {
+  flex: 1;
+  border: 1px solid rgba(200, 155, 60, 0.28);
+  background: #FAF6F0;
+  border-radius: 10px;
+  padding: 6px 0;
+  font-size: 22px;
+  line-height: 1;
+  color: #D6CBB8;
+  cursor: pointer;
+  transition: transform 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.star-btn.lit {
+  color: var(--jzn-gold);
+  background: #FFF8E6;
+  border-color: var(--jzn-gold);
+  text-shadow: 0 2px 6px rgba(200, 155, 60, 0.35);
+}
+
+.star-btn:active {
+  transform: scale(0.92);
+}
+
+.feedback-label {
+  display: block;
+  margin: 12px 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--jzn-walnut);
+}
+
+.feedback-textarea {
+  width: 100%;
+  min-height: 76px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(107, 66, 38, 0.22);
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: var(--jzn-ink);
+  background: #fff;
+  resize: vertical;
+  margin-bottom: 14px;
+}
+
+.feedback-textarea:focus {
+  outline: none;
+  border-color: var(--jzn-gold);
+}
+
+.rating-thanks-view {
+  display: none;
+  text-align: center;
+  padding: 16px 6px 8px;
+}
+
+.rating-thanks-view.show {
+  display: block;
+  animation: fadeSlideUp 0.3s ease;
+}
+
+.thanks-icon {
+  font-size: 46px;
+  margin-bottom: 8px;
+}
+
+.thanks-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--jzn-red);
+}
+
+.thanks-desc {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  color: var(--jzn-muted);
+}
+
+/* =========================================================
+   Toast 通知
+   ========================================================= */
+.toast {
+  position: fixed;
+  left: 50%;
+  top: 20px;
+  transform: translate(-50%, -18px);
+  max-width: 360px;
+  width: calc(100% - 36px);
+  background: rgba(59, 38, 24, 0.94);
+  color: #FFF9EC;
+  border: 1.5px solid var(--jzn-gold);
+  padding: 11px 16px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-align: center;
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.26s ease, transform 0.26s ease;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* =========================================================
+   送禮者：經典隨心盲盒扇形重疊圖層組 & 多寶閣主格展示
+   ========================================================= */
+.blind-box-slogan {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(166, 28, 28, 0.08);
+  border: 1px solid rgba(166, 28, 28, 0.2);
+  color: var(--jzn-red);
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.45;
+}
+
+.blind-box-card {
+  width: 100%;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(200, 155, 60, 0.55);
+  border-radius: 18px;
+  padding: 12px 12px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 8px 20px rgba(200, 155, 60, 0.18);
+  touch-action: none;
+  cursor: grab;
+  transition: transform 0.2s ease, opacity 0.25s ease;
+}
+
+.blind-box-card.placed {
+  opacity: 0.4;
+  pointer-events: none;
+  border-style: dashed;
+}
+
+.blind-box-fan {
+  position: relative;
+  width: 210px;
+  height: 112px;
+  margin: 2px auto;
+  pointer-events: none;
+}
+
+.blind-box-fan.compact {
+  width: 176px;
+  height: 92px;
+}
+
+.fan-cake {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 4px 6px rgba(59, 38, 24, 0.14));
+  pointer-events: none;
+}
+
+.blind-box-fan.compact .fan-cake {
+  width: 74px;
+  height: 74px;
+}
+
+.fan-cake.left {
+  transform: translateX(-92%) rotate(-14deg);
+  z-index: 1;
+}
+
+.fan-cake.center {
+  transform: translateX(-50%) translateY(-6px) rotate(0deg) scale(1.06);
+  z-index: 3;
+}
+
+.fan-cake.right {
+  transform: translateX(-8%) rotate(14deg);
+  z-index: 2;
+}
+
+.blind-box-subcopy {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--jzn-muted);
+  text-align: center;
+  line-height: 1.45;
+}
+
+/* 櫥櫃中央八角格內的迷你扇形盲盒 */
+.cabinet-slot.slot-0.is-blind-box {
+  width: 11.6%;
+  top: 44.8%;
+}
+
+.cabinet-fan-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.85 / 1;
+  pointer-events: none;
+}
+
+.cabinet-fan-cake {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 52%;
+  height: auto;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 2px 3px rgba(59, 38, 24, 0.25));
+  transition: transform 0.22s ease;
+}
+
+.cabinet-fan-cake.left {
+  transform: translateX(-90%) rotate(-14deg);
+  z-index: 1;
+}
+
+.cabinet-fan-cake.center {
+  transform: translateX(-50%) translateY(-6%) rotate(0deg) scale(1.06);
+  z-index: 3;
+}
+
+.cabinet-fan-cake.right {
+  transform: translateX(-10%) rotate(14deg);
+  z-index: 2;
+}
+
+.cabinet-slot.clickable-glow .cabinet-fan-wrap {
+  animation: cubbyCakePulse 1.8s ease-in-out infinite;
+}
+
+.flying-fan-ghost {
+  position: fixed;
+  z-index: 80;
+  pointer-events: none;
+  transition: left 0.56s cubic-bezier(0.2, 0.85, 0.32, 1.08),
+              top 0.56s cubic-bezier(0.12, 0.9, 0.3, 1.12),
+              width 0.56s ease,
+              height 0.56s ease,
+              opacity 0.56s ease;
+}
