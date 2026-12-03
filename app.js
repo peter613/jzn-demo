@@ -15,7 +15,7 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
       name: "鳳梨酥",
       img: "image/pineapple.jpg",
       senderSlogan: "傳情首選・金黃酸甜送上好運",
-      slogan: "經典不敗・酸甜金黃酥香",
+      slogan: "酸甜爽口・金黃酥香招牌",
       hasShopLink: true,
       isCombo: false
     },
@@ -24,7 +24,7 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
       name: "綠豆椪",
       img: "image/green_bean.jpg",
       senderSlogan: "長輩最喜歡的綠豆椪・送禮零失誤",
-      slogan: "經典不敗・綿密清甜手作",
+      slogan: "百年手作・綿密清甜不膩",
       hasShopLink: true,
       isCombo: false
     },
@@ -33,7 +33,7 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
       name: "太陽餅",
       img: "image/sun.jpg",
       senderSlogan: "暖心厚禮・層層酥皮傳遞祝福",
-      slogan: "經典不敗・層層酥皮麥芽香",
+      slogan: "層層酥皮・暖心醇厚麥芽",
       hasShopLink: true,
       isCombo: false
     },
