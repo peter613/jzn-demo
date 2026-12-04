@@ -92,8 +92,8 @@ body {
 }
 
 .top-bar-logo {
-  width: 24px;
-  height: 32px;
+  width: 36px;
+  height: 48px;
   object-fit: contain;
   mix-blend-mode: multiply;
 }
@@ -258,8 +258,8 @@ body {
 }
 
 .welcome-logo {
-  width: 170px;
-  max-width: 52%;
+  width: 240px;
+  max-width: 78%;
   height: auto;
   mix-blend-mode: multiply;
   filter: drop-shadow(0 8px 18px rgba(107, 66, 38, 0.12));
@@ -327,7 +327,7 @@ body {
 }
 
 .roles-mini-logo {
-  width: 62px;
+  width: 82px;
   height: auto;
   mix-blend-mode: multiply;
 }
@@ -699,7 +699,7 @@ body {
 }
 
 .gift-card-logo {
-  width: 68px;
+  width: 96px;
   margin: 6px auto 10px;
   display: block;
   mix-blend-mode: multiply;

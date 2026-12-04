@@ -227,7 +227,7 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
       ghost.remove();
       swipeTray.style.display = "none";
       slotBtn.classList.add("placed", "gold-flash");
-      showToast(toastMsg, 1600);
+      showToast(toastMsg, 1200);
       onCabinetPlaced();
     }, 480);
   }
@@ -494,13 +494,13 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
         id: "store_redeem",
         label: "自選門市兌換領取",
         toast: "已產生門市兌換電子條碼！",
-        resultHtml: `<strong>🏪 門市兌換核銷條碼</strong><br/>於舊振南門市出示即可免費領取「舊振南招牌${item.name}」。<div class="barcode-sim">|||| || ||| |||| | JZN-8901-FREE</div>`
+        resultHtml: `<strong>🏪 門市兌換核銷條碼</strong><br/>於舊振南門市出示即可免費領取<br/>後續也歡迎轉傳優惠卡<div class="barcode-sim">|||| || ||| |||| | JZN-8901-FREE</div>`
       },
       {
         id: "home_delivery",
         label: "預約宅配到府",
         toast: "已完成免運宅配預約！",
-        resultHtml: `<strong>📦 免運宅配預約確認</strong><br/>您的「舊振南招牌${item.name}」將由專車免運配送到府。`
+        resultHtml: `<strong>📦 宅配預約確認</strong><br/>後續也歡迎轉傳優惠卡`
       },
       {
         id: "share_card",
