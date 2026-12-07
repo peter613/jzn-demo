@@ -27,14 +27,14 @@
 
     <!-- Step 1：收到 24 小時限時贈送卡 ➔ LINE 綁定 -->
     <section id="step1" class="stage-section full-bleed active">
-      <!-- 子階段 1A：極簡贈送卡開場（無頂部氣泡與黃黑條紋） -->
+      <!-- 子階段 1A：極簡贈送卡開場 ＋ 拆禮物儀式感特效 -->
       <div id="giftCardSubstep" class="gift-card-stage">
-        <article class="gift-card-box">
+        <article id="giftCardBox" class="gift-card-box">
           <img src="image/logo.jpg" alt="舊振南" class="gift-card-logo" />
           <h2 class="gift-card-title">好友送你一份舊振南心意</h2>
 
           <div class="countdown-box">
-            <span>剩餘時間</span>
+            <span>剩餘領取時間</span>
             <span id="giftCountdown" class="countdown-time">23:59:48</span>
           </div>
 
@@ -50,17 +50,52 @@
 
         <div class="line-floating-hint">
           <div class="hint-bubble" data-line-bind>
-            <span>👆 點擊綁定 LINE 領取</span>
+            <span>👆 點擊聊天室綁定會員</span>
           </div>
         </div>
 
-        <button type="button" class="line-hotspot" data-line-bind aria-label="點擊綁定 LINE 領取"></button>
-        <button type="button" class="line-hotspot-top" data-line-bind aria-label="點擊聊天完成綁定"></button>
+        <button type="button" class="line-hotspot" data-line-bind aria-label="點擊聊天室綁定會員"></button>
+        <button type="button" class="line-hotspot-top" data-line-bind aria-label="點擊聊天室綁定會員"></button>
+      </div>
+
+      <!-- 子階段 1C：綁定後自動跳出的 LINE 對話推播通知與圖文選單 -->
+      <div id="lineNotifySubstep" class="line-notify-wrap" style="display: none;">
+        <img src="image/line_notify.jpg" alt="舊振南 LINE 官方帳號推播通知" class="line-bg-img" />
+
+        <!-- 補在空白對話氣泡內的官方推播文字與連結 -->
+        <div class="line-notify-bubble">
+          <p class="line-notify-text">
+            感謝您綁定舊振南會員！您的專屬心意糕餅已準備好，記得前往門市領取喔！
+          </p>
+          <button type="button" class="line-notify-link-btn" data-enter-step2>
+            👉 點此開啟兌換券連結
+          </button>
+        </div>
+
+        <!-- LINE 圖文選單熱區：會員專區 / 會員卡 / 優惠券匣 / 新增「線上櫥櫃」icon -->
+        <button type="button" class="rich-menu-hotspot tab-member" data-open-member-center aria-label="開啟會員專區"></button>
+        <button type="button" class="rich-menu-hotspot btn-card" data-open-member-center aria-label="開啟會員卡"></button>
+        <button type="button" class="rich-menu-hotspot btn-coupon" data-open-member-center aria-label="開啟我的票券"></button>
+        <button type="button" class="rich-menu-cabinet-tile" data-open-member-center aria-label="開啟線上櫥櫃">
+          <svg viewBox="0 0 36 36" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="4" width="28" height="28" rx="3" />
+            <line x1="4" y1="13" x2="32" y2="13" />
+            <line x1="4" y1="22" x2="32" y2="22" />
+            <line x1="14" y1="4" x2="14" y2="13" />
+            <line x1="22" y1="13" x2="22" y2="22" />
+            <line x1="18" y1="22" x2="18" y2="32" />
+            <circle cx="18" cy="17.5" r="2.2" />
+          </svg>
+          <span>線上櫥櫃</span>
+        </button>
       </div>
     </section>
 
     <!-- Step 2：收禮者自選口味（三選一） -->
     <section id="step2" class="stage-section">
+      <div class="step-back-row">
+        <button type="button" class="step-back-btn" data-go-back>← 返回上一步</button>
+      </div>
       <div class="step-prompt-box">
         <p id="step2Prompt" class="step-prompt-text">
           👈 左右滑動自選 1 款口味 👉
@@ -84,6 +119,9 @@
 
     <!-- Step 3：上滑飛入個人多寶閣中央大格 -->
     <section id="stepCabinet" class="stage-section">
+      <div class="step-back-row">
+        <button type="button" class="step-back-btn" data-go-back>← 返回上一步</button>
+      </div>
       <div class="cabinet-section-top">
         <div class="cabinet-viewport">
           <div class="cabinet-stage">
@@ -109,16 +147,24 @@
       </div>
     </section>
 
-    <!-- LINE 會員歡迎狀態彈窗 (line_member.jpg) -->
-    <div id="memberWelcomeOverlay" class="member-welcome-overlay">
-      <div class="member-welcome-card">
-        <img src="image/line_member.jpg" alt="舊振南 LINE 會員歡迎畫面" class="member-welcome-banner" />
-        <div class="member-welcome-body">
-          <h4>已綁定舊振南 LINE 會員</h4>
-          <button type="button" id="continueFromMemberBtn" class="primary-btn" style="margin-top: 10px; padding: 10px 14px; font-size: 14px;">
-            繼續 ➔
-          </button>
+    <!-- 會員中心 / 我的票券彈窗（點擊 LINE 圖文選單開啟） -->
+    <div id="memberCenterModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="memberCenterTitle">
+      <div class="modal-card">
+        <button type="button" id="closeMemberCenterModal" class="modal-close-btn" aria-label="關閉">✕</button>
+        <div class="member-center-head">
+          <img src="image/logo.jpg" alt="舊振南" class="member-center-logo" />
+          <h3 id="memberCenterTitle" class="member-center-title">舊振南 LINE 會員中心</h3>
+          <span class="member-vip-badge">VIP 已綁定</span>
         </div>
+        <div class="member-ticket-card">
+          <div class="member-ticket-title">🎁 好友贈送・專屬漢餅兌換券</div>
+          <div class="member-ticket-countdown">
+            剩餘領取時間：<span id="memberTicketCountdown" class="member-ticket-time">23:59:48</span>
+          </div>
+        </div>
+        <button type="button" class="primary-btn" data-enter-step2 style="margin-top: 14px;">
+          立即開啟兌換券挑餅 ➔
+        </button>
       </div>
     </div>
 

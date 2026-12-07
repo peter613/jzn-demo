@@ -147,6 +147,40 @@ body {
 .step-dot.done {
   background: rgba(200, 155, 60, 0.22);
   color: var(--jzn-walnut);
+  cursor: pointer;
+}
+
+.step-dot.done:hover {
+  background: rgba(200, 155, 60, 0.38);
+}
+
+.step-back-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 6px;
+}
+
+.step-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid rgba(107, 66, 38, 0.24);
+  background: #FFFDF9;
+  color: var(--jzn-walnut);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.step-back-btn:hover,
+.step-back-btn:active {
+  background: rgba(200, 155, 60, 0.16);
+  border-color: var(--jzn-gold);
 }
 
 /* 通用頁面區塊 */
@@ -493,16 +527,14 @@ body {
 .line-screen-wrap {
   position: relative;
   width: 100%;
-  max-height: calc(100dvh - 84px);
-  aspect-ratio: 863 / 1536;
+  max-width: calc((100dvh - 84px) * 863 / 1536);
   margin: 0 auto;
   background: #fff;
 }
 
 .line-bg-img {
   width: 100%;
-  height: 100%;
-  object-fit: contain;
+  height: auto;
   display: block;
 }
 
@@ -1963,4 +1995,378 @@ body {
   border-color: var(--jzn-gold);
   color: var(--jzn-red);
   transform: translateY(-1px);
+}
+
+/* =========================================================
+   Version 2 新增樣式：體驗前言 / 拆禮特效 / 圖文切換 / LINE 推播
+   ========================================================= */
+
+/* 1. 首頁過場：體驗前言 / 情境精要 */
+.act-intro {
+  opacity: 0;
+  transform: translateY(14px);
+  padding: 16px 0;
+}
+
+.act-intro.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.act-intro.fading-out {
+  opacity: 0;
+  transform: scale(0.97);
+  pointer-events: none;
+}
+
+.intro-card {
+  width: 100%;
+  background: linear-gradient(170deg, #FFFDF9 0%, #FAF1E2 100%);
+  border: 1.5px solid rgba(200, 155, 60, 0.55);
+  border-radius: 22px;
+  padding: 26px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 14px 32px rgba(107, 66, 38, 0.14);
+}
+
+.intro-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 900;
+  color: var(--jzn-red);
+  letter-spacing: 0.06em;
+}
+
+.intro-text {
+  margin: 0 0 6px;
+  font-size: 14.5px;
+  color: var(--jzn-ink);
+  line-height: 1.75;
+  text-align: justify;
+}
+
+/* 2. 收禮端：中式溫潤拆禮物儀式感特效 */
+.gift-card-box.unboxing {
+  animation: giftUnboxCeremony 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes giftUnboxCeremony {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 16px 36px rgba(107, 66, 38, 0.16);
+  }
+  40% {
+    transform: scale(1.03);
+    box-shadow: 0 0 0 8px rgba(200, 155, 60, 0.25), 0 0 32px rgba(200, 155, 60, 0.55);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.06) translateY(-10px);
+    box-shadow: 0 0 42px rgba(200, 155, 60, 0);
+  }
+}
+
+.unbox-petal {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  border-radius: 50% 0 50% 0;
+  pointer-events: none;
+  z-index: 120;
+  animation: petalBurst 0.85s ease-out forwards;
+}
+
+@keyframes petalBurst {
+  0% {
+    opacity: 0.95;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx, 0px), var(--dy, -80px)) rotate(180deg) scale(0.5);
+  }
+}
+
+/* 3. 糕餅展示：右上角翻轉切換按鈕與 3D 翻轉卡片（插畫 <-> jzn 實體照片） */
+.cake-flip-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 8;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(107, 66, 38, 0.28);
+  background: rgba(255, 253, 249, 0.95);
+  color: var(--jzn-walnut);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(107, 66, 38, 0.14);
+  transition: transform 0.15s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.cake-flip-btn:hover,
+.cake-flip-btn:active {
+  border-color: var(--jzn-red);
+  color: var(--jzn-red);
+  transform: scale(1.04);
+}
+
+.cake-flip-stage {
+  position: relative;
+  width: 158px;
+  height: 158px;
+  margin: 4px auto 6px;
+  perspective: 900px;
+}
+
+.cake-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cake-flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.cake-flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cake-flip-face.back {
+  transform: rotateY(180deg);
+}
+
+.cake-real-img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 1.5px solid rgba(200, 155, 60, 0.45);
+  box-shadow: 0 6px 16px rgba(59, 38, 24, 0.16);
+}
+
+.flip-micro-hint {
+  margin: 0 0 6px;
+  font-size: 11.5px;
+  color: var(--jzn-muted);
+  font-weight: 600;
+}
+
+/* 4. 上滑改按鈕：入櫃主要操作按鈕 */
+.cabinet-push-btn {
+  margin-top: 4px;
+  border: none;
+  border-radius: 999px;
+  padding: 11px 22px;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, var(--jzn-red) 0%, #8C1515 100%);
+  box-shadow: 0 6px 16px rgba(166, 28, 28, 0.28);
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.cabinet-push-btn:active {
+  transform: scale(0.96);
+}
+
+/* 5. LINE 推播通知頁 (line_notify.jpg) ＋ 空白氣泡補字 ＋ 圖文選單熱區 */
+.line-notify-wrap {
+  position: relative;
+  width: 100%;
+  max-width: calc((100dvh - 84px) * 863 / 1683);
+  margin: 0 auto;
+  background: #fff;
+}
+
+.line-notify-bubble {
+  position: absolute;
+  left: 11.5%;
+  top: 14.8%;
+  width: 65%;
+  height: 19.8%;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.line-notify-text {
+  margin: 0;
+  font-size: clamp(10px, 2.7vw, 12px);
+  color: #1A1A1A;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.line-notify-link-btn {
+  align-self: flex-start;
+  border: 1px solid rgba(166, 28, 28, 0.35);
+  background: rgba(166, 28, 28, 0.08);
+  color: var(--jzn-red);
+  font-family: inherit;
+  font-size: clamp(10px, 2.7vw, 12px);
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.15s ease;
+}
+
+.line-notify-link-btn:active {
+  transform: scale(0.96);
+  background: rgba(166, 28, 28, 0.16);
+}
+
+.rich-menu-hotspot {
+  position: absolute;
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.rich-menu-hotspot.tab-member {
+  left: 67.5%;
+  top: 56.6%;
+  width: 32%;
+  height: 5.2%;
+  border-radius: 14px 14px 0 0;
+  border-width: 1.5px;
+}
+
+.rich-menu-hotspot.btn-card {
+  left: 48.5%;
+  top: 63.8%;
+  width: 23.2%;
+  height: 13.6%;
+}
+
+.rich-menu-hotspot.btn-coupon {
+  left: 73.8%;
+  top: 63.8%;
+  width: 24.2%;
+  height: 13.6%;
+}
+
+/* 新增 LINE 圖文選單「線上櫥櫃」專屬 Icon 磚塊 */
+.rich-menu-cabinet-tile {
+  position: absolute;
+  left: 73.8%;
+  top: 79.0%;
+  width: 24.2%;
+  height: 12.2%;
+  border-radius: 10px;
+  border: 2px solid rgba(255, 224, 130, 0.92);
+  background: linear-gradient(155deg, #DA352B 0%, #B31B1B 100%);
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 4px;
+  cursor: pointer;
+  z-index: 11;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+  animation: hotspotPulse 1.8s ease-in-out infinite;
+}
+
+.rich-menu-cabinet-tile svg {
+  width: 44%;
+  height: auto;
+  max-height: 54%;
+  stroke: #FFFFFF;
+  fill: none;
+}
+
+.rich-menu-cabinet-tile span {
+  font-size: clamp(9.5px, 2.5vw, 11.5px);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+/* 6. 會員中心 / 我的票券彈窗 */
+.member-center-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed rgba(107, 66, 38, 0.2);
+}
+
+.member-center-logo {
+  width: 56px;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+
+.member-center-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--jzn-walnut);
+}
+
+.member-vip-badge {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--jzn-red);
+  background: rgba(166, 28, 28, 0.1);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.member-ticket-card {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #FFFDF8 0%, #FAF0DF 100%);
+  border: 1.5px solid var(--jzn-gold);
+  text-align: center;
+}
+
+.member-ticket-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--jzn-walnut);
+  margin-bottom: 6px;
+}
+
+.member-ticket-sub,
+.member-ticket-countdown {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--jzn-ink);
+}
+
+.member-ticket-time {
+  color: var(--jzn-red);
+  font-variant-numeric: tabular-nums;
+  font-weight: 900;
 }

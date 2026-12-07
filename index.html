@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>舊振南・數位糕餅體驗</title>
+  <title>舊振南・數位多寶閣</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -17,11 +17,24 @@
 
         <div class="welcome-logo-wrap">
           <img src="image/logo.jpg" alt="舊振南餅店標誌" class="welcome-logo" />
-          <h1 class="welcome-title">舊振南・數位糕餅體驗
-          </h1>
+          <h1 class="welcome-title">舊振南・數位多寶閣</h1>
         </div>
 
         <p class="tap-prompt">點擊螢幕開始</p>
+      </div>
+
+      <!-- 過場頁：體驗前言 / 情境精要 -->
+      <div id="actIntro" class="act-screen act-intro act-hidden">
+        <div class="intro-card">
+          <img src="image/logo.jpg" alt="舊振南標誌" class="roles-mini-logo" />
+          <h2 class="intro-title">體驗前言</h2>
+          <p class="intro-text">
+            歡迎體驗舊振南「數位糕餅」——把傳統漢餅存進線上櫥櫃，自由寄存、贈送或與朋友分享，隨時都能兌換實體糕餅。
+          </p>
+          <button type="button" id="introConfirmBtn" class="primary-btn">
+            我了解了，開始選擇角色
+          </button>
+        </div>
       </div>
 
       <!-- 第二幕：雙向角色選擇畫面 -->
@@ -49,29 +62,42 @@
   <script>
     (function () {
       const actWelcome = document.getElementById("actWelcome");
+      const actIntro = document.getElementById("actIntro");
       const actRoles = document.getElementById("actRoles");
-      let switched = false;
+      const introConfirmBtn = document.getElementById("introConfirmBtn");
+      let step = 0;
 
-      function goToRoles() {
-        if (switched) return;
-        switched = true;
-        actWelcome.classList.add("fading-out");
+      function switchScreen(fromEl, toEl) {
+        fromEl.classList.add("fading-out");
         setTimeout(() => {
-          actWelcome.classList.add("act-hidden");
-          actRoles.classList.remove("act-hidden");
+          fromEl.classList.add("act-hidden");
+          toEl.classList.remove("act-hidden");
           requestAnimationFrame(() => {
-            actRoles.classList.add("visible");
+            toEl.classList.add("visible");
           });
-        }, 420);
+        }, 380);
       }
 
-      actWelcome.addEventListener("click", goToRoles);
+      function goToIntro() {
+        if (step !== 0) return;
+        step = 1;
+        switchScreen(actWelcome, actIntro);
+      }
+
+      function goToRoles() {
+        if (step !== 1) return;
+        step = 2;
+        switchScreen(actIntro, actRoles);
+      }
+
+      actWelcome.addEventListener("click", goToIntro);
       actWelcome.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          goToRoles();
+          goToIntro();
         }
       });
+      introConfirmBtn.addEventListener("click", goToRoles);
     })();
   </script>
 </body>

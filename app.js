@@ -1,5 +1,5 @@
 /* =========================================================
-   舊振南行銷策略競賽・數位多寶閣互動原型體驗
+   舊振南行銷策略競賽・數位多寶閣互動原型體驗 (Version 2)
    共用互動邏輯與 Google Sheets 串接 (app.js)
    ========================================================= */
 
@@ -10,12 +10,13 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
   const IS_SENDER = ROLE === "sender";
 
   const ALL_ITEMS = [
-    {
+{
       id: "pineapple",
       name: "鳳梨酥",
       img: "image/pineapple.jpg",
+      realImg: "image/jzn_pineapple.jpg",
       senderSlogan: "傳情首選・金黃酸甜送上好運",
-      slogan: "酸甜爽口・金黃酥香招牌",
+      slogan: "年輕同儕最愛・酸甜金黃不膩口",
       hasShopLink: true,
       isCombo: false
     },
@@ -23,8 +24,9 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
       id: "green_bean",
       name: "綠豆椪",
       img: "image/green_bean.jpg",
+      realImg: "image/jzn_green_bean.jpg",
       senderSlogan: "長輩最喜歡的綠豆椪・送禮零失誤",
-      slogan: "百年手作・綿密清甜不膩",
+      slogan: "長輩點名率最高・綿密清甜經典款",
       hasShopLink: true,
       isCombo: false
     },
@@ -32,8 +34,9 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
       id: "sun",
       name: "太陽餅",
       img: "image/sun.jpg",
+      realImg: "image/jzn_sun.jpg",
       senderSlogan: "暖心厚禮・層層酥皮傳遞祝福",
-      slogan: "層層酥皮・暖心醇厚麥芽",
+      slogan: "拜訪致謝首選・層層酥皮麥芽香",
       hasShopLink: true,
       isCombo: false
     },
@@ -41,8 +44,9 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
       id: "combo",
       name: "經典隨心禮（三選一）",
       img: "image/three_in_one.jpg",
-      senderSlogan: "讓對方選自己愛吃・告別送禮焦慮",
-      slogan: "讓對方選自己愛吃・告別送禮焦慮",
+      realImg: null,
+      senderSlogan: "不確定對方口味？讓收禮者自己挑",
+      slogan: "專屬自選禮遇・三款人氣漢餅任挑一",
       hasShopLink: false,
       isCombo: true
     }
@@ -53,12 +57,14 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
   const ROLE_CONFIG = {
     sender: {
       roleLabel: "送禮者",
+      pushBtnText: "收入多寶閣 ⬆️",
       cabinetHint: "👆 點擊櫥櫃裡的禮盒",
       modalTag: "【已選購・準備贈送】",
       finishBtn: "體驗結束，前往評分 ✨"
     },
     receiver: {
       roleLabel: "收禮者",
+      pushBtnText: "收入多寶閣 ⬆️",
       cabinetHint: "👆 點擊櫥櫃裡的糕餅",
       modalTag: "【好友贈送・已收到的心意】",
       finishBtn: "體驗結束，前往評分 ✨"
@@ -70,6 +76,7 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
   // =========================================================
   let selectedCake = "";
   let currentSlide = 0;
+  let currentStageIndex = 0;
   let isPlacedInCabinet = false;
 
   const scores = {
@@ -86,7 +93,7 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
   const stepCabinetEl = document.getElementById("stepCabinet");
 
   // =========================================================
-  // 工具函式：Toast 與步驟指示切換
+  // 工具函式：Toast、步驟切換與中式花瓣儀式感特效
   // =========================================================
   let toastTimer = null;
   function showToast(msg, duration = 2000) {
@@ -107,6 +114,7 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
   }
 
   function showStage(stageEl, trackerIndex) {
+    currentStageIndex = trackerIndex;
     [step1El, step2El, stepCabinetEl].forEach((el) => {
       if (el) el.classList.toggle("active", el === stageEl);
     });
@@ -114,102 +122,65 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  function initBackNavigation() {
+    const stages = [step1El, step2El, stepCabinetEl];
+
+    document.querySelectorAll("[data-go-back]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (currentStageIndex > 0) {
+          const prevIndex = currentStageIndex - 1;
+          if (stages[prevIndex]) showStage(stages[prevIndex], prevIndex);
+        }
+      });
+    });
+
+    stepDots.forEach((dot, idx) => {
+      dot.addEventListener("click", () => {
+        if (idx < currentStageIndex && stages[idx]) {
+          showStage(stages[idx], idx);
+        }
+      });
+    });
+  }
+
   function getItemByName(name) {
     return ALL_ITEMS.find((c) => c.name === name) || ALL_ITEMS[0];
   }
 
-  // =========================================================
-  // 連續上滑手勢（底座固定不動，僅糕餅圖片跟隨手指並從放手座標飛入）
-  // =========================================================
-  function attachSwipeUp(cardEl, imgEl, isPlacedFn, onTrigger) {
-    if (!cardEl || !imgEl) return;
-    let startY = 0;
-    let tracking = false;
-
-    const onStart = (clientY) => {
-      if (isPlacedFn()) return;
-      startY = clientY;
-      tracking = true;
-      imgEl.style.transition = "none";
-    };
-
-    const onMove = (clientY) => {
-      if (!tracking || isPlacedFn()) return;
-      const dy = clientY - startY;
-      if (dy < 0) {
-        const clampedY = Math.max(dy, -260);
-        imgEl.style.transform = `translateY(${clampedY}px) scale(1.06)`;
-      } else {
-        imgEl.style.transform = "";
-      }
-    };
-
-    const onEnd = (clientY) => {
-      if (!tracking) return;
-      tracking = false;
-      const dy = clientY - startY;
-      if (dy < -35 && !isPlacedFn()) {
-        const releaseRect = imgEl.getBoundingClientRect();
-        imgEl.style.opacity = "0";
-        onTrigger(releaseRect);
-      } else {
-        imgEl.style.transition = "transform 0.22s ease";
-        imgEl.style.transform = "";
-      }
-    };
-
-    cardEl.addEventListener(
-      "touchstart",
-      (e) => {
-        onStart(e.touches[0].clientY);
-      },
-      { passive: true }
-    );
-
-    cardEl.addEventListener(
-      "touchmove",
-      (e) => {
-        if (!tracking) return;
-        onMove(e.touches[0].clientY);
-      },
-      { passive: true }
-    );
-
-    cardEl.addEventListener("touchend", (e) => {
-      if (!tracking) return;
-      onEnd(e.changedTouches[0].clientY);
-    });
-
-    cardEl.addEventListener("mousedown", (e) => {
-      e.preventDefault();
-      onStart(e.clientY);
-    });
-
-    window.addEventListener("mousemove", (e) => {
-      if (!tracking) return;
-      onMove(e.clientY);
-    });
-
-    window.addEventListener("mouseup", (e) => {
-      if (!tracking) return;
-      onEnd(e.clientY);
-    });
+  // 溫潤中式花瓣散落特效（拆禮物 / 開啟祝福儀式感，柔和不刺眼）
+  function spawnCeremonyPetals(originX, originY, count = 12) {
+    const colors = ["#C89B3C", "#E7BF68", "#A61C1C", "#D98A4E"];
+    for (let i = 0; i < count; i++) {
+      const petal = document.createElement("span");
+      petal.className = "unbox-petal";
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+      const dist = 48 + Math.random() * 68;
+      petal.style.left = `${originX}px`;
+      petal.style.top = `${originY}px`;
+      petal.style.backgroundColor = colors[i % colors.length];
+      petal.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+      petal.style.setProperty("--dy", `${Math.sin(angle) * dist - 24}px`);
+      document.body.appendChild(petal);
+      setTimeout(() => petal.remove(), 900);
+    }
   }
 
-  // 共用連續拋物線飛入多寶閣動畫
-  function flyImageToCabinet(srcImg, releaseRect, slotImg, slotBtn, toastMsg) {
+  // 點擊按鈕觸發「向上飛入多寶閣」JS 動畫
+  function flyImageToCabinet(srcImg, srcRect, slotImg, slotBtn, toastMsg) {
     const swipeTray = document.getElementById("swipeTray");
     const dstRect = slotImg.getBoundingClientRect();
+
+    srcImg.style.opacity = "0";
 
     const ghost = document.createElement("img");
     ghost.src = srcImg.src;
     ghost.className = "flying-cake-ghost";
-    ghost.style.left = `${releaseRect.left}px`;
-    ghost.style.top = `${releaseRect.top}px`;
-    ghost.style.width = `${releaseRect.width}px`;
-    ghost.style.height = `${releaseRect.height}px`;
+    ghost.style.left = `${srcRect.left}px`;
+    ghost.style.top = `${srcRect.top}px`;
+    ghost.style.width = `${srcRect.width}px`;
+    ghost.style.height = `${srcRect.height}px`;
     ghost.style.transition =
-      "left 0.48s cubic-bezier(0.22, 1, 0.36, 1), top 0.48s cubic-bezier(0.12, 0.92, 0.28, 1.04), width 0.48s ease, height 0.48s ease";
+      "left 0.52s cubic-bezier(0.22, 1, 0.36, 1), top 0.52s cubic-bezier(0.12, 0.92, 0.28, 1.04), width 0.52s ease, height 0.52s ease";
     document.body.appendChild(ghost);
 
     swipeTray.classList.add("collapsing");
@@ -227,19 +198,28 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
       ghost.remove();
       swipeTray.style.display = "none";
       slotBtn.classList.add("placed", "gold-flash");
-      showToast(toastMsg, 1200);
+      if (!IS_SENDER) {
+        const landed = slotBtn.getBoundingClientRect();
+        spawnCeremonyPetals(landed.left + landed.width / 2, landed.top + landed.height / 2, 10);
+      }
+      showToast(toastMsg, 4000);
       onCabinetPlaced();
-    }, 480);
+    }, 520);
   }
 
   // =========================================================
-  // Step 1：收禮者 24hr 贈送卡倒數 + LINE 會員快速綁定
+  // Step 1：拆禮儀式 ➔ LINE 綁定 ➔ 自動推播通知 ＋ 圖文選單會員中心
   // =========================================================
   function initStep1() {
     const giftCardSubstep = document.getElementById("giftCardSubstep");
+    const giftCardBox = document.getElementById("giftCardBox");
     const lineBindSubstep = document.getElementById("lineBindSubstep");
+    const lineNotifySubstep = document.getElementById("lineNotifySubstep");
     const openGiftBtn = document.getElementById("openGiftCardBtn");
     const countdownEl = document.getElementById("giftCountdown");
+    const memberCountdownEl = document.getElementById("memberTicketCountdown");
+    const memberCenterModal = document.getElementById("memberCenterModal");
+    const closeMemberCenterBtn = document.getElementById("closeMemberCenterModal");
 
     if (!IS_SENDER && countdownEl) {
       let remainSec = 23 * 3600 + 59 * 60 + 48;
@@ -249,54 +229,80 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
         const ss = String(s % 60).padStart(2, "0");
         return `${hh}:${mm}:${ss}`;
       };
-      countdownEl.textContent = formatTime(remainSec);
+      const syncCountdown = () => {
+        const text = formatTime(remainSec);
+        countdownEl.textContent = text;
+        if (memberCountdownEl) memberCountdownEl.textContent = text;
+      };
+      syncCountdown();
       setInterval(() => {
         if (remainSec > 0) remainSec -= 1;
-        countdownEl.textContent = formatTime(remainSec);
+        syncCountdown();
       }, 1000);
     }
 
+    // 收禮端：點擊「開啟禮盒」觸發中式拆禮儀式特效，再平滑進入 LINE 綁定
     if (openGiftBtn && giftCardSubstep && lineBindSubstep) {
+      let opening = false;
       openGiftBtn.addEventListener("click", () => {
-        giftCardSubstep.style.display = "none";
-        lineBindSubstep.style.display = "block";
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (opening) return;
+        opening = true;
+        const rect = openGiftBtn.getBoundingClientRect();
+        spawnCeremonyPetals(rect.left + rect.width / 2, rect.top + rect.height / 2, 14);
+        if (giftCardBox) giftCardBox.classList.add("unboxing");
+
+        setTimeout(() => {
+          giftCardSubstep.style.display = "none";
+          lineBindSubstep.style.display = "block";
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }, 780);
       });
     }
 
+    // 綁定完成後自動跳出 LINE 官方帳號推播訊息頁 (line_notify.jpg)
     const bindTriggers = document.querySelectorAll("[data-line-bind]");
-    const memberOverlay = document.getElementById("memberWelcomeOverlay");
-    const continueFromMemberBtn = document.getElementById("continueFromMemberBtn");
     let boundOnce = false;
-    let autoAdvanceTimer = null;
-
-    function finishBinding() {
-      clearTimeout(autoAdvanceTimer);
-      if (memberOverlay) memberOverlay.classList.remove("show");
-      showStage(step2El, 1);
-    }
-
     bindTriggers.forEach((btn) => {
       btn.addEventListener("click", () => {
         if (boundOnce) return;
         boundOnce = true;
-        showToast("已成功綁定舊振南 LINE 會員！", 1600);
-        if (memberOverlay) {
-          memberOverlay.classList.add("show");
-          autoAdvanceTimer = setTimeout(finishBinding, 1400);
-        } else {
-          setTimeout(finishBinding, 650);
-        }
+        showToast("已成功綁定舊振南 LINE 會員！", 2000);
+        setTimeout(() => {
+          if (lineBindSubstep) lineBindSubstep.style.display = "none";
+          if (lineNotifySubstep) lineNotifySubstep.style.display = "block";
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }, 420);
       });
     });
 
-    if (continueFromMemberBtn) {
-      continueFromMemberBtn.addEventListener("click", finishBinding);
+    // 多元入口 1：點擊下方圖文選單開啟「會員中心 / 我的票券」
+    document.querySelectorAll("[data-open-member-center]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (memberCenterModal) memberCenterModal.classList.add("show");
+        if (memberCenterModal) memberCenterModal.classList.add("open");
+      });
+    });
+
+    if (closeMemberCenterBtn && memberCenterModal) {
+      closeMemberCenterBtn.addEventListener("click", () => {
+        memberCenterModal.classList.remove("open");
+      });
+      memberCenterModal.addEventListener("click", (e) => {
+        if (e.target === memberCenterModal) memberCenterModal.classList.remove("open");
+      });
     }
+
+    // 多元入口 2：點擊對話推播連結 或 會員中心按鈕，進入 Step 2
+    document.querySelectorAll("[data-enter-step2]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (memberCenterModal) memberCenterModal.classList.remove("open");
+        showStage(step2El, 1);
+      });
+    });
   }
 
   // =========================================================
-  // Step 2：選品輪播（送禮者 4 選 1 ／ 收禮者 3 選 1）
+  // Step 2：選品輪播（右上角切換按鈕：插畫 ↔ jzn 實體糕餅照片）
   // =========================================================
   function initStep2Carousel() {
     if (!step2El) return;
@@ -312,8 +318,26 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
       (item) => `
       <div class="cake-slide">
         <article class="cake-card" data-cake-name="${item.name}">
-          <div class="cake-img-box">
-            <img src="${item.img}" alt="${item.name}" class="cake-img" />
+          ${
+            item.realImg
+              ? `<button type="button" class="cake-flip-btn" data-flip-btn aria-label="切換實體糕餅照片">
+                   🔄 實品照
+                 </button>`
+              : ""
+          }
+          <div class="cake-flip-stage">
+            <div class="cake-flip-inner">
+              <div class="cake-flip-face front">
+                <img src="${item.img}" alt="${item.name}設計示意圖" class="cake-img" />
+              </div>
+              ${
+                item.realImg
+                  ? `<div class="cake-flip-face back">
+                       <img src="${item.realImg}" alt="${item.name}實體照片" class="cake-real-img" />
+                     </div>`
+                  : ""
+              }
+            </div>
           </div>
           <h3 class="cake-name">${item.name}</h3>
           <p class="cake-slogan">${IS_SENDER ? item.senderSlogan : item.slogan}</p>
@@ -326,7 +350,7 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
                     rel="noopener noreferrer"
                     class="official-shop-link"
                   >
-                    🔍 點我進官網看「${item.name}」實品 ↗
+                    點我進官網看「${item.name}」實品 ↗
                   </a>
                 </div>`
               : ""
@@ -340,6 +364,17 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
       (_, idx) =>
         `<button type="button" class="carousel-dot ${idx === 0 ? "active" : ""}" data-slide-dot="${idx}" aria-label="第 ${idx + 1} 款"></button>`
     ).join("");
+
+    // 右上角翻轉切換：設計示意圖 <-> jzn 實體糕餅照片
+    trackEl.addEventListener("click", (e) => {
+      const flipBtn = e.target.closest("[data-flip-btn]");
+      if (!flipBtn) return;
+      const card = flipBtn.closest(".cake-card");
+      const inner = card.querySelector(".cake-flip-inner");
+      if (!inner) return;
+      const flipped = inner.classList.toggle("is-flipped");
+      flipBtn.textContent = flipped ? "🔄 示意圖" : "🔄 實品照";
+    });
 
     function updateCarouselUI() {
       trackEl.style.transform = `translateX(-${currentSlide * 100}%)`;
@@ -396,7 +431,7 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
   }
 
   // =========================================================
-  // Step 3：共用單一品項連續上滑入櫃（送禮者與收禮者皆適用）
+  // Step 3：按鈕觸發向上飛入多寶閣（取代原本上滑手勢）
   // =========================================================
   function prepareCabinetStage() {
     isPlacedInCabinet = false;
@@ -422,35 +457,37 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
     slotBadge.textContent = "點擊查看";
     slotBadge.classList.remove("handled");
 
-    const imgClass = item.isCombo ? "combo-gift-img swipe-follow-img" : "tray-cake-img swipe-follow-img";
+    const imgClass = item.isCombo ? "combo-gift-img" : "tray-cake-img";
 
     trayRow.innerHTML = `
       <div class="tray-cake-item active-target" id="trayItem0">
         <img src="${item.img}" alt="${item.name}" class="${imgClass}" id="trayImg0" draggable="false" />
         <span class="tray-cake-label">${item.name}</span>
-        <span class="swipe-up-cue">⬆️ 按住糕餅向上滑入櫥櫃</span>
+        <button type="button" id="cabinetPushBtn" class="cabinet-push-btn">
+          ${ROLE_CONFIG.pushBtnText}
+        </button>
       </div>
     `;
 
-    const trayItem = document.getElementById("trayItem0");
     const trayImg = document.getElementById("trayImg0");
+    const pushBtn = document.getElementById("cabinetPushBtn");
 
-    attachSwipeUp(
-      trayItem,
-      trayImg,
-      () => isPlacedInCabinet,
-      (releaseRect) => {
-        if (isPlacedInCabinet) return;
-        isPlacedInCabinet = true;
-        flyImageToCabinet(
-          trayImg,
-          releaseRect,
-          slotImg,
-          slotBtn,
-          `「${item.name}」已放入多寶閣！`
-        );
-      }
-    );
+    const triggerFly = () => {
+      if (isPlacedInCabinet) return;
+      isPlacedInCabinet = true;
+      pushBtn.disabled = true;
+      const srcRect = trayImg.getBoundingClientRect();
+      flyImageToCabinet(
+        trayImg,
+        srcRect,
+        slotImg,
+        slotBtn,
+        `「${item.name}」已放入多寶閣！`
+      );
+    };
+
+    swipeTray.style.cursor = "pointer";
+    swipeTray.onclick = triggerFly;
   }
 
   function onCabinetPlaced() {
@@ -494,13 +531,13 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
         id: "store_redeem",
         label: "自選門市兌換領取",
         toast: "已產生門市兌換電子條碼！",
-        resultHtml: `<strong>🏪 門市兌換核銷條碼</strong><br/>於舊振南門市出示即可免費領取<br/>後續也歡迎轉傳優惠卡<div class="barcode-sim">|||| || ||| |||| | JZN-8901-FREE</div>`
+        resultHtml: `<strong>🏪 門市兌換核銷條碼</strong><br/>於舊振南門市出示即可免費領取「舊振南招牌${item.name}」。<div class="barcode-sim">|||| || ||| |||| | JZN-8901-FREE</div>`
       },
       {
         id: "home_delivery",
         label: "預約宅配到府",
         toast: "已完成免運宅配預約！",
-        resultHtml: `<strong>📦 宅配預約確認</strong><br/>後續也歡迎轉傳優惠卡`
+        resultHtml: `<strong>📦 免運宅配預約確認</strong><br/>您的「舊振南招牌${item.name}」將由專車免運配送到府。`
       },
       {
         id: "share_card",
@@ -523,7 +560,6 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
     const finishBtn = document.getElementById("finishExperienceBtn");
     const slotBtn = document.getElementById("cabinetSlot0");
 
-    // 送禮者專用：數位心意小卡元素
     const greetingCardView = document.getElementById("greetingCardView");
     const greetingGiftBadge = document.getElementById("greetingGiftBadge");
     const greetingMessageInput = document.getElementById("greetingMessageInput");
@@ -597,7 +633,7 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
 
       resultEl.innerHTML = act.resultHtml;
       resultEl.classList.add("show");
-      if (act.toast) showToast(act.toast, 2000);
+      if (act.toast) showToast(act.toast, 2200);
 
       const badge = document.getElementById("cabinetSlotBadge0");
       if (badge) {
@@ -622,7 +658,7 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
         greetingSentBox.classList.add("show");
         sendGreetingCardBtn.disabled = true;
         sendGreetingCardBtn.textContent = "已轉傳給好友 ✓";
-        showToast("✅ 已生成 24hr 限時連結並模擬轉傳給好友！", 2000);
+        showToast("✅ 已生成 24hr 限時連結並模擬轉傳給好友！", 2400);
 
         const badge = document.getElementById("cabinetSlotBadge0");
         if (badge) {
@@ -725,6 +761,7 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
   }
 
   // 啟動所有模組
+  initBackNavigation();
   initStep1();
   initStep2Carousel();
   initCabinetInteractions();
