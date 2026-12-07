@@ -2370,3 +2370,76 @@ body {
   font-variant-numeric: tabular-nums;
   font-weight: 900;
 }
+
+/* 7. 會員註冊綁定流程 (join1.jpg -> join2.jpg -> join3.jpg) */
+.join-flow-wrap {
+  position: relative;
+  width: 100%;
+  max-width: calc((100dvh - 110px) * 863 / 1467);
+  margin: 0 auto;
+  background: #fff;
+}
+
+.join-hotspot {
+  position: absolute;
+  left: 13.3%;
+  width: 73.3%;
+  border-radius: 10px;
+  border: 2.5px solid var(--jzn-gold);
+  background: rgba(200, 155, 60, 0.1);
+  cursor: pointer;
+  z-index: 10;
+  animation: hotspotPulse 1.6s ease-in-out infinite;
+}
+
+.join-hotspot.join1 {
+  top: 56.1%;
+  height: 6.5%;
+}
+
+.join-hotspot.join2 {
+  top: 35.0%;
+  height: 6.6%;
+}
+
+.join-hotspot.join3 {
+  top: 95.8%;
+  height: 4.2%;
+}
+
+.join-floating-hint {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 12;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.join-floating-hint .hint-bubble {
+  background: #ffffff;
+  color: var(--jzn-red);
+  border-color: var(--jzn-gold);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+.join-floating-hint.hint-join1 {
+  top: 64.5%;
+}
+
+.join-floating-hint.hint-join2 {
+  top: 54.0%;
+}
+
+.join-below-hint {
+  display: flex;
+  justify-content: center;
+  padding: 8px 12px 4px;
+  background: var(--jzn-cream);
+}
+
+.join-below-hint .hint-bubble {
+  background: #ffffff;
+  color: var(--jzn-red);
+  border-color: var(--jzn-gold);
+}

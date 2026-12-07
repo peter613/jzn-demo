@@ -58,25 +58,51 @@
         <button type="button" class="line-hotspot-top" data-line-bind aria-label="點擊聊天室綁定會員"></button>
       </div>
 
-      <!-- 子階段 1C：綁定後自動跳出的 LINE 對話推播通知與圖文選單 -->
+      <!-- 會員註冊綁定三步驟：join1 -> join2 -> join3（提示置於按鈕下方避免遮擋） -->
+      <div id="joinStep1" class="join-flow-wrap" style="display: none;">
+        <img src="image/join1.jpg" alt="會員註冊" class="line-bg-img" />
+        <button type="button" class="join-hotspot join1" data-join-next="1" aria-label="會員註冊"></button>
+        <div class="join-floating-hint hint-join1">
+          <div class="hint-bubble"><span>👆 點擊上方「會員註冊」</span></div>
+        </div>
+      </div>
+
+      <div id="joinStep2" class="join-flow-wrap" style="display: none;">
+        <img src="image/join2.jpg" alt="手機簡訊驗證" class="line-bg-img" />
+        <button type="button" class="join-hotspot join2" data-join-next="2" aria-label="送出簡訊驗證碼"></button>
+        <div class="join-floating-hint hint-join2">
+          <div class="hint-bubble"><span>👆 點擊上方「送出」驗證</span></div>
+        </div>
+      </div>
+
+      <div id="joinStep3" class="join-flow-wrap" style="display: none;">
+        <div style="position: relative;">
+          <img src="image/join3.jpg" alt="填寫會員資料" class="line-bg-img" />
+          <button type="button" class="join-hotspot join3" data-join-next="3" aria-label="送出會員資料"></button>
+        </div>
+        <div class="join-below-hint">
+          <div class="hint-bubble"><span>👆 點擊上方「送出」完成綁定</span></div>
+        </div>
+      </div>
+
+      <!-- 子階段 1C：加入 LINE 後先跳出的官方帳號會員綁定通知與圖文選單 -->
       <div id="lineNotifySubstep" class="line-notify-wrap" style="display: none;">
         <img src="image/line_notify.jpg" alt="舊振南 LINE 官方帳號推播通知" class="line-bg-img" />
 
-        <!-- 補在空白對話氣泡內的官方推播文字與連結 -->
         <div class="line-notify-bubble">
           <p class="line-notify-text">
-            感謝您綁定舊振南會員！您的專屬心意糕餅已準備好，記得前往門市領取喔！
+            歡迎加入舊振南 LINE！請先完成會員綁定，即可開啟您的專屬心意糕餅兌換券。
           </p>
-          <button type="button" class="line-notify-link-btn" data-enter-step2>
-            👉 點此開啟兌換券連結
+          <button type="button" class="line-notify-link-btn" data-start-join>
+            👉 點此進行會員綁定
           </button>
         </div>
 
         <!-- LINE 圖文選單熱區：會員專區 / 會員卡 / 優惠券匣 / 新增「線上櫥櫃」icon -->
-        <button type="button" class="rich-menu-hotspot tab-member" data-open-member-center aria-label="開啟會員專區"></button>
-        <button type="button" class="rich-menu-hotspot btn-card" data-open-member-center aria-label="開啟會員卡"></button>
-        <button type="button" class="rich-menu-hotspot btn-coupon" data-open-member-center aria-label="開啟我的票券"></button>
-        <button type="button" class="rich-menu-cabinet-tile" data-open-member-center aria-label="開啟線上櫥櫃">
+        <button type="button" class="rich-menu-hotspot tab-member" data-start-join aria-label="開啟會員專區"></button>
+        <button type="button" class="rich-menu-hotspot btn-card" data-start-join aria-label="開啟會員卡"></button>
+        <button type="button" class="rich-menu-hotspot btn-coupon" data-start-join aria-label="開啟我的票券"></button>
+        <button type="button" class="rich-menu-cabinet-tile" data-start-join aria-label="開啟線上櫥櫃">
           <svg viewBox="0 0 36 36" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="4" y="4" width="28" height="28" rx="3" />
             <line x1="4" y1="13" x2="32" y2="13" />

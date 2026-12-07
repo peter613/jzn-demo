@@ -115,6 +115,14 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
 
   function showStage(stageEl, trackerIndex) {
     currentStageIndex = trackerIndex;
+    if (trackerIndex === 0) {
+      ["joinStep1", "joinStep2", "joinStep3"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = "none";
+      });
+      const notifyEl = document.getElementById("lineNotifySubstep");
+      if (notifyEl) notifyEl.style.display = "block";
+    }
     [step1El, step2El, stepCabinetEl].forEach((el) => {
       if (el) el.classList.toggle("active", el === stageEl);
     });
@@ -259,19 +267,47 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
       });
     }
 
-    // 綁定完成後自動跳出 LINE 官方帳號推播訊息頁 (line_notify.jpg)
+    // 加入 LINE 後先顯示會員綁定通知 (line_notify)，點擊通知後再依序執行 join1 -> join2 -> join3 -> Step 2
+    const joinStep1 = document.getElementById("joinStep1");
+    const joinStep2 = document.getElementById("joinStep2");
+    const joinStep3 = document.getElementById("joinStep3");
     const bindTriggers = document.querySelectorAll("[data-line-bind]");
-    let boundOnce = false;
+    let startedNotify = false;
+
     bindTriggers.forEach((btn) => {
       btn.addEventListener("click", () => {
-        if (boundOnce) return;
-        boundOnce = true;
-        showToast("已成功綁定舊振南 LINE 會員！", 2000);
-        setTimeout(() => {
-          if (lineBindSubstep) lineBindSubstep.style.display = "none";
-          if (lineNotifySubstep) lineNotifySubstep.style.display = "block";
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }, 420);
+        if (startedNotify) return;
+        startedNotify = true;
+        if (lineBindSubstep) lineBindSubstep.style.display = "none";
+        if (lineNotifySubstep) lineNotifySubstep.style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    document.querySelectorAll("[data-start-join]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (lineNotifySubstep) lineNotifySubstep.style.display = "none";
+        if (joinStep1) joinStep1.style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    document.querySelectorAll("[data-join-next]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const step = btn.dataset.joinNext;
+        if (step === "1") {
+          if (joinStep1) joinStep1.style.display = "none";
+          if (joinStep2) joinStep2.style.display = "block";
+        } else if (step === "2") {
+          if (joinStep2) joinStep2.style.display = "none";
+          if (joinStep3) joinStep3.style.display = "block";
+        } else if (step === "3") {
+          if (joinStep3) joinStep3.style.display = "none";
+          showToast("已成功綁定舊振南 LINE 會員！", 2000);
+          showStage(step2El, 1);
+          return;
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
       });
     });
 
