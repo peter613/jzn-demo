@@ -529,6 +529,7 @@ body {
   width: 100%;
   max-width: calc((100dvh - 84px) * 863 / 1536);
   margin: 0 auto;
+  overflow: hidden;
   background: #fff;
 }
 
@@ -2194,6 +2195,7 @@ body {
   width: 100%;
   max-width: calc((100dvh - 84px) * 863 / 1683);
   margin: 0 auto;
+  overflow: hidden;
   background: #fff;
 }
 
@@ -2309,6 +2311,14 @@ body {
   line-height: 1;
 }
 
+.rich-menu-cabinet-tile.is-locked,
+.rich-menu-hotspot.is-locked {
+  pointer-events: none;
+  opacity: 0.4;
+  animation: none;
+  filter: grayscale(0.35);
+}
+
 /* 6. 會員中心 / 我的票券彈窗 */
 .member-center-head {
   display: flex;
@@ -2377,6 +2387,7 @@ body {
   width: 100%;
   max-width: calc((100dvh - 110px) * 863 / 1467);
   margin: 0 auto;
+  overflow: hidden;
   background: #fff;
 }
 

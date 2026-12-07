@@ -267,12 +267,15 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
       });
     }
 
-    // 加入 LINE 後先顯示會員綁定通知 (line_notify)，點擊通知後再依序執行 join1 -> join2 -> join3 -> Step 2
+    // 加入 LINE 後先顯示會員綁定通知 (line_notify)，未綁定前鎖定下方圖文選單，完成 join1->2->3 後才解鎖通知連結與「線上櫥櫃」
     const joinStep1 = document.getElementById("joinStep1");
     const joinStep2 = document.getElementById("joinStep2");
     const joinStep3 = document.getElementById("joinStep3");
+    const lineNotifyText = document.getElementById("lineNotifyText");
+    const lineNotifyActionBtn = document.getElementById("lineNotifyActionBtn");
     const bindTriggers = document.querySelectorAll("[data-line-bind]");
     let startedNotify = false;
+    let isMemberBound = false;
 
     bindTriggers.forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -286,6 +289,10 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
 
     document.querySelectorAll("[data-start-join]").forEach((btn) => {
       btn.addEventListener("click", () => {
+        if (isMemberBound) {
+          showStage(step2El, 1);
+          return;
+        }
         if (lineNotifySubstep) lineNotifySubstep.style.display = "none";
         if (joinStep1) joinStep1.style.display = "block";
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -303,18 +310,33 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-VUp_9__Pqm
           if (joinStep3) joinStep3.style.display = "block";
         } else if (step === "3") {
           if (joinStep3) joinStep3.style.display = "none";
-          showToast("已成功綁定舊振南 LINE 會員！", 2000);
-          showStage(step2El, 1);
-          return;
+          isMemberBound = true;
+          showToast("已成功綁定舊振南 LINE 會員！", 2400);
+
+          if (lineNotifyText) {
+            lineNotifyText.textContent = IS_SENDER
+              ? "感謝您綁定舊振南會員！您的專屬數位送禮服務已開啟。"
+              : "感謝您綁定舊振南會員！您的專屬心意糕餅已準備好，記得前往門市領取喔！";
+          }
+          if (lineNotifyActionBtn) {
+            lineNotifyActionBtn.textContent = IS_SENDER
+              ? "👉 點此前往挑選禮盒"
+              : "👉 點此開啟兌換券連結";
+          }
+          document.querySelectorAll(".rich-menu-cabinet-tile.is-locked, .rich-menu-hotspot.is-locked").forEach((el) => {
+            el.classList.remove("is-locked");
+          });
+
+          if (lineNotifySubstep) lineNotifySubstep.style.display = "block";
         }
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
     });
 
-    // 多元入口 1：點擊下方圖文選單開啟「會員中心 / 我的票券」
+    // 多元入口 1：綁定完成解鎖後，點擊下方圖文選單開啟「會員中心 / 我的票券」
     document.querySelectorAll("[data-open-member-center]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        if (memberCenterModal) memberCenterModal.classList.add("show");
+        if (!isMemberBound) return;
         if (memberCenterModal) memberCenterModal.classList.add("open");
       });
     });

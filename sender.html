@@ -71,19 +71,19 @@
         <img src="image/line_notify.jpg" alt="舊振南 LINE 官方帳號推播通知" class="line-bg-img" />
 
         <div class="line-notify-bubble">
-          <p class="line-notify-text">
+          <p id="lineNotifyText" class="line-notify-text">
             歡迎加入舊振南 LINE 官方帳號！請先完成會員綁定，即可挑選心意厚禮。
           </p>
-          <button type="button" class="line-notify-link-btn" data-start-join>
+          <button type="button" id="lineNotifyActionBtn" class="line-notify-link-btn" data-start-join>
             👉 點此進行會員綁定
           </button>
         </div>
 
-        <!-- LINE 圖文選單熱區：會員專區 / 會員卡 / 優惠券匣 / 新增「線上櫥櫃」icon -->
-        <button type="button" class="rich-menu-hotspot tab-member" data-start-join aria-label="開啟會員專區"></button>
-        <button type="button" class="rich-menu-hotspot btn-card" data-start-join aria-label="開啟會員卡"></button>
-        <button type="button" class="rich-menu-hotspot btn-coupon" data-start-join aria-label="開啟我的票券"></button>
-        <button type="button" class="rich-menu-cabinet-tile" data-start-join aria-label="開啟線上櫥櫃">
+        <!-- LINE 圖文選單熱區：未綁定前鎖定，綁定完成後解鎖「線上櫥櫃」與會員中心 -->
+        <button type="button" class="rich-menu-hotspot tab-member is-locked" data-open-member-center aria-label="開啟會員專區"></button>
+        <button type="button" class="rich-menu-hotspot btn-card is-locked" data-open-member-center aria-label="開啟會員卡"></button>
+        <button type="button" class="rich-menu-hotspot btn-coupon is-locked" data-open-member-center aria-label="開啟我的票券"></button>
+        <button type="button" class="rich-menu-cabinet-tile is-locked" data-open-member-center aria-label="開啟線上櫥櫃">
           <svg viewBox="0 0 36 36" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="4" y="4" width="28" height="28" rx="3" />
             <line x1="4" y1="13" x2="32" y2="13" />
