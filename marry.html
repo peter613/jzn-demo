@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>舊振南｜婚禮數位喜卡客製化平台</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts：思源宋體 (Noto Serif TC) 與 思源黑體 (Noto Sans TC) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Noto Serif TC"', 'serif'],
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        jzn: {
+                            red: '#8E2424',       // 舊振南經典朱紅
+                            darkred: '#5C1414',   // 深檀紅
+                            gold: '#C5A059',      // 霧面香檳金
+                            lightgold: '#E5CE9E', // 淺燙金
+                            cream: '#FAF6F0',     // 宣紙米白
+                            paper: '#F3ECE1',     // 暖棉紙色
+                            ink: '#2C2523',       // 墨褐文字
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 自定義 3D 翻轉卡片效果 */
+        .perspective-container {
+            perspective: 1400px;
+        }
+        .card-3d-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+        .card-3d-inner.is-flipped {
+            transform: rotateY(180deg);
+        }
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+        .card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* 宣紙細微紋理背景 */
+        .paper-texture {
+            background-image: radial-gradient(rgba(197, 160, 89, 0.12) 1px, transparent 0);
+            background-size: 16px 16px;
+        }
+
+        /* 窗花角飾 SVG 樣式 */
+        .corner-ornament {
+            pointer-events: none;
+        }
+
+        /* 直書模式排版 */
+        .writing-vertical {
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+            letter-spacing: 0.25em;
+        }
+
+        /* 自定義捲軸 */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF6F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C5A059;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="bg-jzn-cream text-jzn-ink font-sans min-h-screen flex flex-col">
+
+    <!-- 頂部導覽列 -->
+    <header class="bg-white/90 backdrop-blur-md border-b border-jzn-gold/30 sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <!-- 舊振南品牌印章標誌 -->
+                <div class="w-9 h-9 rounded-lg bg-jzn-red text-jzn-lightgold flex items-center justify-center font-serif font-bold text-lg border border-jzn-gold shadow-sm">
+                    舊
+                </div>
+                <div>
+                    <h1 class="font-serif font-bold text-lg sm:text-xl text-jzn-darkred tracking-wider">舊振南婚禮數位喜卡平台</h1>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 sm:gap-4">
+                <span class="hidden md:inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-jzn-paper text-jzn-darkred border border-jzn-gold/40">
+                    <span class="w-2 h-2 rounded-full bg-emerald-600 mr-2 animate-pulse"></span>
+                    後端 API 連線正常
+                </span>
+                <button onclick="showMessage('已儲存當前喜卡設計草稿至您的會員專區！', 'success')" class="px-3 py-1.5 text-xs sm:text-sm font-medium text-jzn-darkred border border-jzn-darkred/30 rounded-lg hover:bg-jzn-paper transition cursor-pointer">
+                    儲存草稿
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主內容區：左側 3D 卡片預覽、右側模組化設定面板 -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- 左側：即時 3D 翻轉預覽區 (佔 6 欄) -->
+            <div class="lg:col-span-6 lg:sticky lg:top-24 flex flex-col items-center">
+                
+                <!-- 頂部翻轉控制切換鈕 -->
+                <div class="bg-white p-1.5 rounded-xl shadow-sm border border-jzn-gold/30 inline-flex gap-1 mb-5">
+                    <button id="btnShowFront" onclick="flipCard(false)" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer bg-jzn-red text-white shadow-sm">
+                        正面：真情厚禮主視覺
+                    </button>
+                    <button id="btnShowBack" onclick="flipCard(true)" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer text-stone-600 hover:bg-jzn-paper">
+                        背面：數位多寶閣憑證
+                    </button>
+                </div>
+
+                <!-- 3D 卡片容器 (標準直式喜卡比例 340x500) -->
+                <div class="perspective-container w-full max-w-[340px] sm:max-w-[360px] aspect-[34/50] cursor-pointer group" onclick="toggleCardFlip()">
+                    <div id="cardInner" class="card-3d-inner shadow-2xl rounded-2xl">
+                        
+                        <!-- ================= 卡片正面 ================= -->
+                        <div id="cardFront" class="card-face bg-jzn-red text-jzn-lightgold border-2 border-jzn-gold flex flex-col justify-between p-6 sm:p-8 select-none transition-colors duration-300">
+                            <!-- 四角中式窗花紋飾 (SVG) -->
+                            <svg class="corner-ornament absolute top-3 left-3 w-8 h-8 opacity-75" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M2 38V10C2 5.58172 5.58172 2 10 2H38M8 32V12C8 9.79086 9.79086 8 12 8H32M14 26V14H26"/>
+                            </svg>
+                            <svg class="corner-ornament absolute top-3 right-3 w-8 h-8 opacity-75 rotate-90" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M2 38V10C2 5.58172 5.58172 2 10 2H38M8 32V12C8 9.79086 9.79086 8 12 8H32M14 26V14H26"/>
+                            </svg>
+                            <svg class="corner-ornament absolute bottom-3 left-3 w-8 h-8 opacity-75 -rotate-90" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M2 38V10C2 5.58172 5.58172 2 10 2H38M8 32V12C8 9.79086 9.79086 8 12 8H32M14 26V14H26"/>
+                            </svg>
+                            <svg class="corner-ornament absolute bottom-3 right-3 w-8 h-8 opacity-75 rotate-180" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M2 38V10C2 5.58172 5.58172 2 10 2H38M8 32V12C8 9.79086 9.79086 8 12 8H32M14 26V14H26"/>
+                            </svg>
+
+                            <!-- 內框細線 -->
+                            <div class="absolute inset-4 border border-current opacity-30 rounded-xl pointer-events-none"></div>
+
+                            <!-- 頂部品牌與囍字徽章 -->
+                            <div class="text-center pt-2 z-10">
+                                <div class="inline-flex items-center justify-center w-12 h-12 rounded-full border border-current mb-2 bg-black/10">
+                                    <span class="font-serif text-2xl font-bold tracking-widest">囍</span>
+                                </div>
+                                <p class="text-[10px] tracking-[0.35em] uppercase opacity-80 font-serif">Jiu Zhen Nan • Wedding</p>
+                            </div>
+
+                            <!-- 中央祝福語區 (支援橫書/直書切換) -->
+                            <div id="frontMessageWrapper" class="my-auto py-4 flex items-center justify-center z-10">
+                                <p id="previewGreeting" class="font-serif text-base sm:text-lg leading-relaxed text-center font-medium tracking-wider whitespace-pre-line">
+                                    良緣夙締，佳偶天成。
+                                    謹以百年真情厚禮，
+                                    與摯友共享新婚之喜。
+                                </p>
+                            </div>
+
+                            <!-- 底部新人姓名與日期 -->
+                            <div class="text-center pb-2 z-10 border-t border-current/25 pt-4">
+                                <p id="previewCouple" class="font-serif text-xl sm:text-2xl font-bold tracking-[0.2em] mb-1">
+                                    陳冠宇 & 林雅婷
+                                </p>
+                                <p id="previewDate" class="text-xs tracking-[0.25em] opacity-85 font-serif">
+                                    2026 . 12 . 26
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- ================= 卡片背面 (數位憑證端) ================= -->
+                        <div class="card-face card-back bg-jzn-cream paper-texture text-jzn-ink border-2 border-jzn-gold flex flex-col justify-between p-6 sm:p-7 select-none">
+                            <!-- 內框細線 -->
+                            <div class="absolute inset-3 border border-jzn-gold/40 rounded-xl pointer-events-none"></div>
+
+                            <!-- 背面頂部標題 -->
+                            <div class="text-center z-10">
+                                <span class="inline-block px-2.5 py-0.5 bg-jzn-red text-jzn-lightgold text-[10px] tracking-widest rounded font-medium mb-1.5">
+                                    數位多寶閣專屬憑證
+                                </span>
+                                <h3 class="font-serif font-bold text-base sm:text-lg text-jzn-darkred tracking-wider">
+                                    免提重物・雲端領取您的喜餅
+                                </h3>
+                                <p class="text-[11px] text-stone-500 mt-0.5">掃描加入舊振南官方 LINE，自選口味並收藏入櫃</p>
+                            </div>
+
+                            <!-- 中央 QR Code 與獨立無記名序號框 -->
+                            <div class="my-auto bg-white/95 rounded-xl p-4 border border-jzn-gold/50 shadow-inner flex flex-col items-center z-10">
+                                <!-- 動態生成的 SVG QR Code -->
+                                <div class="p-2 bg-white border border-stone-200 rounded-lg mb-2.5 shadow-sm relative">
+                                    <svg id="qrSvg" class="w-28 h-28 sm:w-32 sm:h-32 text-jzn-ink" viewBox="0 0 100 100" fill="currentColor">
+                                        <!-- 由 JS 動態生成對應 Token 的擬真 QR Code 矩陣 -->
+                                    </svg>
+                                    <!-- QR 中心品牌小標 -->
+                                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                                        <span class="w-6 h-6 bg-jzn-red text-white text-[10px] font-serif font-bold flex items-center justify-center rounded border border-white shadow">舊</span>
+                                    </div>
+                                </div>
+
+                                <!-- 禮餅額度標籤 -->
+                                <div id="previewQuotaBadge" class="text-xs font-bold text-jzn-darkred bg-jzn-paper px-3 py-1 rounded-full border border-jzn-gold/40 mb-2">
+                                    禮遇額度：經典漢餅三選一組合
+                                </div>
+
+                                <!-- 獨立無記名 Token 序號 -->
+                                <div class="w-full text-center pt-2 border-t border-dashed border-stone-300">
+                                    <span class="text-[10px] text-stone-400 block uppercase tracking-wider">專屬無記名憑證序號 (Token)</span>
+                                    <code id="previewToken" class="font-mono text-sm sm:text-base font-bold text-jzn-ink tracking-widest">
+                                        JZN-2026-8849
+                                    </code>
+                                </div>
+                            </div>
+
+                            <!-- 背面底部操作說明 -->
+                            <div class="text-center z-10 text-[10px] text-stone-500 leading-relaxed">
+                                <p>1. 掃碼綁定 LINE 會員（免填繁瑣個資）</p>
+                                <p>2. 進入數位多寶閣選品，可享<span class="text-jzn-red font-bold">門市自取優惠</span>或低溫宅配</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- 卡片下方提示文字 -->
+                <p class="text-xs text-stone-500 mt-4 flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-jzn-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                    </svg>
+                    點擊卡片可隨時翻轉預覽正反面設計
+                </p>
+            </div>
+
+            <!-- 右側：模組化設定與 ERP 訂製面板 (佔 6 欄) -->
+            <div class="lg:col-span-6 space-y-6">
+                
+                <!-- 步驟一：正面視覺風格與新人資訊 -->
+                <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-jzn-gold/30">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="font-serif font-bold text-base sm:text-lg text-jzn-darkred flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-jzn-red text-white text-xs flex items-center justify-center font-sans">1</span>
+                            正面主視覺與真情賀詞
+                        </h2>
+                        <span class="text-xs text-stone-400">護城河規範版型</span>
+                    </div>
+
+                    <!-- 品牌經典色系選擇 -->
+                    <div class="mb-4">
+                        <label class="block text-xs font-medium text-stone-600 mb-2">選擇品牌經典紙材與燙金風格</label>
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <button type="button" onclick="setCardTheme('red')" id="theme-red" class="theme-btn p-2.5 rounded-xl border-2 border-jzn-red bg-jzn-paper/60 flex flex-col items-center gap-1.5 transition cursor-pointer">
+                                <span class="w-6 h-6 rounded-full bg-[#8E2424] border border-[#E5CE9E] shadow-sm"></span>
+                                <span class="text-xs font-bold text-jzn-ink">經典囍紅燙金</span>
+                            </button>
+                            <button type="button" onclick="setCardTheme('cream')" id="theme-cream" class="theme-btn p-2.5 rounded-xl border border-stone-200 hover:border-jzn-gold flex flex-col items-center gap-1.5 transition cursor-pointer">
+                                <span class="w-6 h-6 rounded-full bg-[#FAF6F0] border border-[#8E2424] shadow-sm"></span>
+                                <span class="text-xs font-medium text-stone-600">典雅宣紙壓紋</span>
+                            </button>
+                            <button type="button" onclick="setCardTheme('emerald')" id="theme-emerald" class="theme-btn p-2.5 rounded-xl border border-stone-200 hover:border-jzn-gold flex flex-col items-center gap-1.5 transition cursor-pointer">
+                                <span class="w-6 h-6 rounded-full bg-[#1E3F35] border border-[#E5CE9E] shadow-sm"></span>
+                                <span class="text-xs font-medium text-stone-600">青瓷黛綠金花</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 新人姓名與婚期 -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                        <div>
+                            <label class="block text-xs font-medium text-stone-600 mb-1">新人姓名落款</label>
+                            <input type="text" id="inputCouple" value="陳冠宇 & 林雅婷" oninput="updateFrontPreview()" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg focus:outline-none focus:border-jzn-red bg-jzn-cream/30">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-stone-600 mb-1">婚宴日期</label>
+                            <input type="text" id="inputDate" value="2026 . 12 . 26" oninput="updateFrontPreview()" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg focus:outline-none focus:border-jzn-red bg-jzn-cream/30">
+                        </div>
+                    </div>
+
+                    <!-- 祝福文案與排版方向 -->
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label class="text-xs font-medium text-stone-600">真情祝福語（可一鍵套用或自訂）</label>
+                            <div class="inline-flex rounded-lg border border-stone-200 p-0.5 bg-stone-50">
+                                <button type="button" id="dirHorizontal" onclick="setWritingMode('horizontal')" class="px-2 py-0.5 text-[11px] rounded bg-white shadow-sm font-medium text-jzn-darkred cursor-pointer">橫書</button>
+                                <button type="button" id="dirVertical" onclick="setWritingMode('vertical')" class="px-2 py-0.5 text-[11px] rounded text-stone-500 cursor-pointer">直書</button>
+                            </div>
+                        </div>
+                        <textarea id="inputGreeting" rows="3" oninput="updateFrontPreview()" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg focus:outline-none focus:border-jzn-red bg-jzn-cream/30 mb-2">良緣夙締，佳偶天成。
+謹以百年真情厚禮，
+與摯友共享新婚之喜。</textarea>
+                        
+                        <!-- 預設賀詞快選按鈕 -->
+                        <div class="flex flex-wrap gap-1.5">
+                            <button type="button" onclick="applyPresetGreeting(0)" class="text-[11px] px-2.5 py-1 rounded-full bg-jzn-paper text-jzn-darkred hover:bg-jzn-gold/30 transition cursor-pointer">典雅傳統風</button>
+                            <button type="button" onclick="applyPresetGreeting(1)" class="text-[11px] px-2.5 py-1 rounded-full bg-jzn-paper text-jzn-darkred hover:bg-jzn-gold/30 transition cursor-pointer">現代溫馨風</button>
+                            <button type="button" onclick="applyPresetGreeting(2)" class="text-[11px] px-2.5 py-1 rounded-full bg-jzn-paper text-jzn-darkred hover:bg-jzn-gold/30 transition cursor-pointer">數位輕量幽默風</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 步驟二：背面數位憑證與無記名 Token 機制 -->
+                <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-jzn-gold/30">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="font-serif font-bold text-base sm:text-lg text-jzn-darkred flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-jzn-red text-white text-xs flex items-center justify-center font-sans">2</span>
+                            背面數位糕餅憑證與資料庫設定
+                        </h2>
+                        <span class="text-[11px] px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 font-medium">自動翻面預覽</span>
+                    </div>
+
+                    <!-- 賓客多寶閣選品額度 -->
+                    <div class="mb-4">
+                        <label class="block text-xs font-medium text-stone-600 mb-1.5">設定年輕賓客「多寶閣」領餅額度</label>
+                        <select id="inputQuota" onchange="updateBackPreview(true)" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg focus:outline-none focus:border-jzn-red bg-jzn-cream/30">
+                            <option value="經典漢餅三選一組合">經典漢餅三選一組合（鳳梨酥／綠豆椪／太陽餅任選）</option>
+                            <option value="雙入精緻伴手禮盒（自選口味）">雙入精緻伴手禮盒（賓客自選 2 款經典口味）</option>
+                            <option value="單入招牌大餅兌換券">單入招牌大餅兌換券（不限口味任選一入）</option>
+                        </select>
+                    </div>
+
+                    <!-- 無記名獨立序號模擬器 -->
+                    <div class="bg-jzn-paper/70 rounded-xl p-3.5 border border-jzn-gold/40">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                            <div>
+                                <span class="text-xs font-bold text-jzn-darkred block">無記名獨立憑證機制（一卡一碼防重複）</span>
+                                <span class="text-[11px] text-stone-500">免填賓客姓名個資，掃碼綁定 LINE 後資料庫自動歸戶</span>
+                            </div>
+                            <button type="button" onclick="generateNewToken(true)" class="px-3 py-1.5 bg-white border border-jzn-gold text-jzn-darkred text-xs font-bold rounded-lg hover:bg-jzn-cream shadow-sm transition flex items-center justify-center gap-1.5 shrink-0 cursor-pointer">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                                </svg>
+                                模擬生成新序號
+                            </button>
+                        </div>
+                        <div class="text-[11px] font-mono bg-white/80 p-2 rounded border border-stone-200 text-stone-600 overflow-x-auto">
+                            DB Status: <span class="text-emerald-700 font-bold">UNCLAIMED</span> | claimed_by_user_id: <span class="text-stone-400">NULL (待掃碼寫入)</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 步驟三：婚宴虛實雙軌配置與 ERP 彈性排程試算 -->
+                <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-jzn-gold/30">
+                    <h2 class="font-serif font-bold text-base sm:text-lg text-jzn-darkred flex items-center gap-2 mb-4">
+                        <span class="w-6 h-6 rounded-full bg-jzn-red text-white text-xs flex items-center justify-center font-sans">3</span>
+                        虛實雙軌配比與工廠彈性排程試算
+                    </h2>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                        <!-- 年輕賓客數位喜卡張數 -->
+                        <div class="p-3 rounded-xl border border-stone-200 bg-jzn-cream/30">
+                            <div class="flex justify-between items-center mb-1">
+                                <label class="text-xs font-bold text-jzn-ink">數位喜卡張數（年輕賓客）</label>
+                                <span id="digitalCountLabel" class="text-sm font-bold text-jzn-red">120 張</span>
+                            </div>
+                            <input type="range" id="digitalSlider" min="30" max="300" step="10" value="120" oninput="calculateOrder()" class="w-full accent-jzn-red cursor-pointer">
+                            <p class="text-[10px] text-stone-500 mt-1">生成 120 組獨立 Token，免現場搬運與物流費</p>
+                        </div>
+
+                        <!-- 長輩桌實體大餅盒數 -->
+                        <div class="p-3 rounded-xl border border-stone-200 bg-jzn-cream/30">
+                            <div class="flex justify-between items-center mb-1">
+                                <label class="text-xs font-bold text-jzn-ink">實體大餅禮盒（長輩親戚）</label>
+                                <span id="physicalCountLabel" class="text-sm font-bold text-jzn-darkred">30 盒</span>
+                            </div>
+                            <input type="range" id="physicalSlider" min="0" max="150" step="5" value="30" oninput="calculateOrder()" class="w-full accent-jzn-red cursor-pointer">
+                            <p class="text-[10px] text-stone-500 mt-1">保留傳統厚禮排場，兼顧長輩面子</p>
+                        </div>
+                    </div>
+
+                    <!-- 試算摘要與送出按鈕 -->
+                    <div class="bg-jzn-darkred text-jzn-cream rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div>
+                            <div class="text-xs text-jzn-lightgold/80 mb-0.5">
+                                總計禮遇份數：<span id="totalUnits" class="font-bold text-white">150</span> 份（減輕現場搬運重量約 <span id="savedWeight" class="font-bold text-jzn-lightgold">96</span> kg）
+                            </div>
+                            <div class="text-lg sm:text-xl font-serif font-bold tracking-wide">
+                                預估訂製總額：NT$ <span id="totalPrice">69,000</span>
+                            </div>
+                        </div>
+                        <button type="button" onclick="submitDesignOrder()" class="w-full sm:w-auto px-5 py-2.5 bg-jzn-gold hover:bg-jzn-lightgold text-jzn-darkred font-bold text-sm rounded-xl shadow-md transition cursor-pointer shrink-0">
+                            確認版型並匯入 ERP 排程
+                        </button>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- 確認送出與資料庫寫入模擬彈窗 (取代 alert) -->
+    <div id="modalOverlay" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 border-2 border-jzn-gold shadow-2xl transform transition-all">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="font-serif font-bold text-lg text-jzn-darkred">喜卡定稿與 Token 批次生成完成</h3>
+                    <p class="text-xs text-stone-500">已同步寫入中央工廠彈性生產排程</p>
+                </div>
+            </div>
+            
+            <div id="modalContent" class="bg-jzn-cream rounded-xl p-4 text-xs space-y-2 text-stone-700 border border-jzn-gold/30 mb-5 leading-relaxed">
+                <!-- 由 JS 動態填入訂單與資料庫摘要 -->
+            </div>
+
+            <div class="flex justify-end gap-2">
+                <button onclick="closeModal()" class="px-4 py-2 bg-jzn-red text-white text-xs sm:text-sm font-bold rounded-lg hover:bg-jzn-darkred transition cursor-pointer">
+                    完成並返回檢視
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 輕量提示吐司訊息 (Toast) -->
+    <div id="toastBox" class="fixed bottom-5 right-5 bg-jzn-ink text-white px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm flex items-center gap-2 opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+        <span class="w-2 h-2 rounded-full bg-jzn-gold"></span>
+        <span id="toastText">提示訊息</span>
+    </div>
+
+    <script>
+        // 狀態管理變數
+        let isFlipped = false;
+        let currentTheme = 'red';
+        let writingMode = 'horizontal';
+        let currentToken = 'JZN-2026-8849';
+
+        // 預設賀詞資料庫
+        const presetGreetings = [
+            "良緣夙締，佳偶天成。\n謹以百年真情厚禮，\n與摯友共享新婚之喜。",
+            "執子之手，與子偕老。\n感謝生命中有您的見證，\n獻上舊振南暖心甜意。",
+            "今日喜宴不提重物，\n翻面掃碼把好餅存進雲端！\n隨時自取共享我們的新婚甜。"
+        ];
+
+        // 翻轉卡片控制
+        function flipCard(flipToBack) {
+            isFlipped = flipToBack;
+            const cardInner = document.getElementById('cardInner');
+            const btnFront = document.getElementById('btnShowFront');
+            const btnBack = document.getElementById('btnShowBack');
+
+            if (isFlipped) {
+                cardInner.classList.add('is-flipped');
+                btnBack.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer bg-jzn-red text-white shadow-sm';
+                btnFront.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer text-stone-600 hover:bg-jzn-paper';
+            } else {
+                cardInner.classList.remove('is-flipped');
+                btnFront.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer bg-jzn-red text-white shadow-sm';
+                btnBack.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer text-stone-600 hover:bg-jzn-paper';
+            }
+        }
+
+        function toggleCardFlip() {
+            flipCard(!isFlipped);
+        }
+
+        // 切換正面視覺風格
+        function setCardTheme(theme) {
+            currentTheme = theme;
+            flipCard(false); // 切換正面主題時自動轉回正面
+
+            const cardFront = document.getElementById('cardFront');
+            // 重設所有主題按鈕邊框
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                btn.classList.remove('border-2', 'border-jzn-red', 'bg-jzn-paper/60');
+                btn.classList.add('border', 'border-stone-200');
+            });
+            const activeBtn = document.getElementById(`theme-${theme}`);
+            activeBtn.classList.remove('border', 'border-stone-200');
+            activeBtn.classList.add('border-2', 'border-jzn-red', 'bg-jzn-paper/60');
+
+            // 套用對應配色
+            if (theme === 'red') {
+                cardFront.style.backgroundColor = '#8E2424';
+                cardFront.style.color = '#E5CE9E';
+                cardFront.style.borderColor = '#C5A059';
+            } else if (theme === 'cream') {
+                cardFront.style.backgroundColor = '#FAF6F0';
+                cardFront.style.color = '#8E2424';
+                cardFront.style.borderColor = '#C5A059';
+            } else if (theme === 'emerald') {
+                cardFront.style.backgroundColor = '#1E3F35';
+                cardFront.style.color = '#E5CE9E';
+                cardFront.style.borderColor = '#C5A059';
+            }
+        }
+
+        // 切換橫書 / 直書
+        function setWritingMode(mode) {
+            writingMode = mode;
+            flipCard(false);
+            const greetingEl = document.getElementById('previewGreeting');
+            const btnH = document.getElementById('dirHorizontal');
+            const btnV = document.getElementById('dirVertical');
+
+            if (mode === 'vertical') {
+                greetingEl.classList.add('writing-vertical', 'h-48', 'text-left');
+                greetingEl.classList.remove('text-center');
+                btnV.className = 'px-2 py-0.5 text-[11px] rounded bg-white shadow-sm font-medium text-jzn-darkred cursor-pointer';
+                btnH.className = 'px-2 py-0.5 text-[11px] rounded text-stone-500 cursor-pointer';
+            } else {
+                greetingEl.classList.remove('writing-vertical', 'h-48', 'text-left');
+                greetingEl.classList.add('text-center');
+                btnH.className = 'px-2 py-0.5 text-[11px] rounded bg-white shadow-sm font-medium text-jzn-darkred cursor-pointer';
+                btnV.className = 'px-2 py-0.5 text-[11px] rounded text-stone-500 cursor-pointer';
+            }
+        }
+
+        // 套用預設賀詞
+        function applyPresetGreeting(index) {
+            document.getElementById('inputGreeting').value = presetGreetings[index];
+            updateFrontPreview();
+        }
+
+        // 即時更新正面文字
+        function updateFrontPreview() {
+            if (isFlipped) flipCard(false);
+            const couple = document.getElementById('inputCouple').value || '新人姓名';
+            const date = document.getElementById('inputDate').value || '2026 . 12 . 26';
+            const greeting = document.getElementById('inputGreeting').value;
+
+            document.getElementById('previewCouple').textContent = couple;
+            document.getElementById('previewDate').textContent = date;
+            document.getElementById('previewGreeting').textContent = greeting;
+        }
+
+        // 即時更新背面禮餅額度
+        function updateBackPreview(autoFlip = false) {
+            if (autoFlip) flipCard(true);
+            const quota = document.getElementById('inputQuota').value;
+            document.getElementById('previewQuotaBadge').textContent = `禮遇額度：${quota}`;
+        }
+
+        // 生成隨機無記名 Token 並重繪對應的 SVG QR Code
+        function generateNewToken(autoFlip = false) {
+            if (autoFlip) flipCard(true);
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let randomPart = '';
+            for (let i = 0; i < 4; i++) {
+                randomPart += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            const numPart = Math.floor(1000 + Math.random() * 9000);
+            currentToken = `JZN-${randomPart}-${numPart}`;
+            document.getElementById('previewToken').textContent = currentToken;
+            renderSimulatedQR(currentToken);
+            if (autoFlip) {
+                showMessage(`已生成新無記名憑證序號：${currentToken}`);
+            }
+        }
+
+        // 根據 Token 字串生成擬真且隨序號變化的 SVG QR Code 矩陣
+        function renderSimulatedQR(seedStr) {
+            const svg = document.getElementById('qrSvg');
+            const size = 21; // 21x21 Version 1 QR 矩陣
+            const cell = 100 / size;
+            let hash = 0;
+            for (let i = 0; i < seedStr.length; i++) {
+                hash = ((hash << 5) - hash) + seedStr.charCodeAt(i);
+                hash |= 0;
+            }
+
+            let rects = '';
+            // 繪製三個定位角標 (Finder Patterns)
+            const drawFinder = (ox, oy) => {
+                rects += `<rect x="${ox * cell}" y="${oy * cell}" width="${7 * cell}" height="${7 * cell}" fill="currentColor"/>`;
+                rects += `<rect x="${(ox + 1) * cell}" y="${(oy + 1) * cell}" width="${5 * cell}" height="${5 * cell}" fill="#FFFFFF"/>`;
+                rects += `<rect x="${(ox + 2) * cell}" y="${(oy + 2) * cell}" width="${3 * cell}" height="${3 * cell}" fill="currentColor"/>`;
+            };
+            drawFinder(0, 0);
+            drawFinder(size - 7, 0);
+            drawFinder(0, size - 7);
+
+            // 填充資料點陣
+            for (let y = 0; y < size; y++) {
+                for (let x = 0; x < size; x++) {
+                    // 避開三個定位角標與正中央品牌標誌區
+                    const inTopLeft = (x < 8 && y < 8);
+                    const inTopRight = (x >= size - 8 && y < 8);
+                    const inBottomLeft = (x < 8 && y >= size - 8);
+                    const inCenter = (x >= 8 && x <= 12 && y >= 8 && y <= 12);
+                    if (inTopLeft || inTopRight || inBottomLeft || inCenter) continue;
+
+                    // 偽隨機演算法確保同一 Token 對應固定圖案
+                    const val = Math.abs(Math.sin(hash + x * 17 + y * 31));
+                    if (val > 0.48) {
+                        rects += `<rect x="${x * cell}" y="${y * cell}" width="${cell * 0.92}" height="${cell * 0.92}" rx="0.5" fill="currentColor"/>`;
+                    }
+                }
+            }
+            svg.innerHTML = rects;
+        }
+
+        // 計算雙軌數量、減輕重量與預估金額
+        function calculateOrder() {
+            const digitalCount = parseInt(document.getElementById('digitalSlider').value, 10);
+            const physicalCount = parseInt(document.getElementById('physicalSlider').value, 10);
+
+            document.getElementById('digitalCountLabel').textContent = `${digitalCount} 張`;
+            document.getElementById('physicalCountLabel').textContent = `${physicalCount} 盒`;
+
+            const totalUnits = digitalCount + physicalCount;
+            // 假設每盒實體喜餅平均重 0.8 kg
+            const savedWeight = Math.round(digitalCount * 0.8);
+            // 假設數位輕量禮遇單價 420 元，實體大餅禮盒單價 620 元
+            const totalPrice = (digitalCount * 420) + (physicalCount * 620);
+
+            document.getElementById('totalUnits').textContent = totalUnits;
+            document.getElementById('savedWeight').textContent = savedWeight;
+            document.getElementById('totalPrice').textContent = totalPrice.toLocaleString();
+        }
+
+        // 送出訂製模擬彈窗
+        function submitDesignOrder() {
+            const couple = document.getElementById('inputCouple').value;
+            const digitalCount = document.getElementById('digitalSlider').value;
+            const physicalCount = document.getElementById('physicalSlider').value;
+            const quota = document.getElementById('inputQuota').value;
+
+            const modalContent = document.getElementById('modalContent');
+            modalContent.innerHTML = `
+                <p><strong>新人專案：</strong>${couple}</p>
+                <p><strong>數位喜卡配置：</strong><span class="text-jzn-red font-bold">${digitalCount} 張</span>（已批量生成 ${digitalCount} 組獨立無記名 Token，範例首碼：<code>${currentToken}</code>）</p>
+                <p><strong>實體大餅配置：</strong>${physicalCount} 盒（長輩桌專用）</p>
+                <p><strong>多寶閣兌換額度：</strong>${quota}</p>
+                <p class="pt-2 border-t border-jzn-gold/30 text-emerald-800 font-medium">✓ 系統已將總需求量匯入中央工廠彈性排程，賓客掃碼後將即時更新 POS 庫存分流。</p>
+            `;
+
+            const modal = document.getElementById('modalOverlay');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('modalOverlay');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 輕量提示 Toast
+        let toastTimer;
+        function showMessage(msg) {
+            const toast = document.getElementById('toastBox');
+            document.getElementById('toastText').textContent = msg;
+            toast.classList.remove('opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 2600);
+        }
+
+        // 初始化頁面狀態
+        window.onload = function() {
+            renderSimulatedQR(currentToken);
+            calculateOrder();
+        };
+    </script>
+</body>
+</html>
