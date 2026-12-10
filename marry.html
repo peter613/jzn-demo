@@ -396,7 +396,7 @@
                             </div>
                         </div>
                         <button type="button" onclick="submitDesignOrder()" class="w-full sm:w-auto px-5 py-2.5 bg-jzn-gold hover:bg-jzn-lightgold text-jzn-darkred font-bold text-sm rounded-xl shadow-md transition cursor-pointer shrink-0">
-                            確認版型並匯入 ERP 排程
+                            確認版型並送出，將由專人服務
                         </button>
                     </div>
                 </section>
@@ -405,32 +405,6 @@
         </div>
     </main>
 
-    <!-- 確認送出與資料庫寫入模擬彈窗 (取代 alert) -->
-    <div id="modalOverlay" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 border-2 border-jzn-gold shadow-2xl transform transition-all">
-            <div class="flex items-center gap-3 mb-3">
-                <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-                    </svg>
-                </div>
-                <div>
-                    <h3 class="font-serif font-bold text-lg text-jzn-darkred">喜卡定稿與 Token 批次生成完成</h3>
-                    <p class="text-xs text-stone-500">已同步寫入中央工廠彈性生產排程</p>
-                </div>
-            </div>
-            
-            <div id="modalContent" class="bg-jzn-cream rounded-xl p-4 text-xs space-y-2 text-stone-700 border border-jzn-gold/30 mb-5 leading-relaxed">
-                <!-- 由 JS 動態填入訂單與資料庫摘要 -->
-            </div>
-
-            <div class="flex justify-end gap-2">
-                <button onclick="closeModal()" class="px-4 py-2 bg-jzn-red text-white text-xs sm:text-sm font-bold rounded-lg hover:bg-jzn-darkred transition cursor-pointer">
-                    完成並返回檢視
-                </button>
-            </div>
-        </div>
-    </div>
 
     <!-- 輕量提示吐司訊息 (Toast) -->
     <div id="toastBox" class="fixed bottom-5 right-5 bg-jzn-ink text-white px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm flex items-center gap-2 opacity-0 pointer-events-none transition-opacity duration-300 z-50">
